@@ -1,6 +1,7 @@
 package server
 
 import (
+	"context"
 	"crypto/rand"
 	"encoding/hex"
 	"flag"
@@ -15,7 +16,9 @@ import (
 	user "github.com/family-flix/api/internal/domain/user"
 	"github.com/family-flix/api/internal/handler"
 	"github.com/family-flix/api/internal/model"
+	"github.com/family-flix/api/internal/r18config"
 	"github.com/family-flix/api/pkg/database"
+	"github.com/family-flix/api/pkg/r18"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 	"github.com/rs/zerolog"
@@ -51,7 +54,7 @@ func Main() {
 		Str("service", "main.go").
 		Str("version", AppVer).
 		Logger()
-	
+
 	fmt.Println("Starting server initialization...")
 
 	cfg, err := config.New()
@@ -107,6 +110,25 @@ func Main() {
 	ensureAdmin(db)
 	fmt.Println("Admin ensured")
 
+	r18_enabled, r18_settings, err := r18config.Load(cfg)
+	if err != nil {
+		logger.Fatal().Err(err).Msg("Failed to load R18 configuration")
+		os.Exit(1)
+	}
+	var r18_store *r18.Store
+	r18_context, cancel_r18 := context.WithCancel(context.Background())
+	defer cancel_r18()
+	if r18_enabled {
+		r18_store, err = r18.NewStore(r18_settings)
+		if err != nil {
+			logger.Fatal().Err(err).Msg("Failed to initialize local R18 database")
+			os.Exit(1)
+		}
+		defer r18_store.Close()
+		go r18_store.Run(r18_context)
+		fmt.Printf("R18 local database enabled: %s\n", r18_settings.Directory)
+	}
+
 	e := echo.New()
 	e.HideBanner = true
 
@@ -116,7 +138,7 @@ func Main() {
 	ffmpegBin := cfg.GetString("ffmpeg.bin")
 	cacheDir := filepath.Join(cfg.BaseDir, cfg.GetString("ffmpeg.cache_dir"))
 	localFileIgnoreNames := cfg.GetStringSlice("drive.local.ignore_names")
-	handler.SetupRouter(e, db, cfg.BaseDir, cacheDir, ffmpegBin, localFileIgnoreNames)
+	handler.SetupRouter(e, db, cfg.BaseDir, cacheDir, ffmpegBin, localFileIgnoreNames, r18_store)
 
 	port := cfg.GetInt("server.port")
 	addr := fmt.Sprintf(":%d", port)

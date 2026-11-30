@@ -9,6 +9,7 @@ import (
 	_ "image/png"
 	"mime"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -231,7 +232,7 @@ func (c *LocalDriveClient) FetchVideoPreviewInfo(file_id string) (*drive_client.
 		return nil, err
 	}
 	mime_type := detectMimeType(file_id)
-	url := "/api/v2/preview?path=" + file_id
+	url := "/api/v2/preview?path=" + url.QueryEscape(file_id)
 	if strings.HasPrefix(mime_type, "video/") {
 		return &drive_client.VideoPreviewInfo{
 			Sources: []drive_client.VideoSource{
@@ -252,7 +253,7 @@ func (c *LocalDriveClient) Preview(file_id string) (*drive_client.PreviewInfo, e
 		return nil, err
 	}
 	mimeType := detectMimeType(file_id)
-	url := "/api/v2/preview?path=" + file_id
+	url := "/api/v2/preview?path=" + url.QueryEscape(file_id)
 
 	switch {
 	case strings.HasPrefix(mimeType, "video/"):

@@ -9,11 +9,15 @@
 /coverage
 /mock
 **/*/mock
-domains/__tests__/output
 flixapi*
 *.log
 *.pid
-frontend/dist
+
+/frontend/dist
+/frontend/admin/dist
+/frontend/mobile/dist
+/frontend/pc/dist
+domains/__tests__/output
 
 # next.js
 /.next/

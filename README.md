@@ -178,6 +178,46 @@ yarn start
 - [管理后台 API](https://documenter.getpostman.com/view/7312751/2s93sXdEzv)
 - [视频播放 API](https://documenter.getpostman.com/view/7312751/2s93sXdF5R)
 
+## R18.dev 本地元数据库
+
+服务可定期检查 R18.dev 的 PostgreSQL 全量转储，并流式转换为独立的本地 SQLite 快照。远端版本没有变化时只发送 HEAD 请求，不重复下载；有新版本时先构建、校验新快照，再原子切换查询连接。R18.dev 不提供逐行增量流，因此这里的“增量”是按远端快照版本增量同步。
+
+首次同步需要下载完整压缩包并创建索引，完成前查询接口会返回“尚未同步完成”。建议为 `directory` 预留数 GiB 空间；`keep_snapshots: 2` 表示保留当前快照和一个旧快照。
+
+配置位于 `config.yaml`：
+
+```yaml
+r18:
+  enabled: true
+  dump_url: https://r18.dev/dumps/latest
+  directory: data/r18
+  sync_interval: 24h
+  sync_timeout: 3h
+  sync_on_start: true
+  keep_snapshots: 2
+  proxy: ""
+```
+
+也可以执行一次性同步：
+
+```bash
+go run . r18-sync
+```
+
+接口：
+
+- `GET /api/v2/r18/status`：本地数据库版本、同步进度和各表行数。
+- `GET /api/v2/r18/videos/:id`：按番号或 `content_id` 查询；番号冲突时返回全部匹配项。
+- `POST /api/v2/admin/r18/sync`：管理员手动触发后台同步。
+
+示例：
+
+```bash
+curl 'http://127.0.0.1:3200/api/v2/r18/videos/IPX-535'
+```
+
+查询接口只开放参数化的番号/`content_id` 查询，不执行客户端传入的任意 SQL。
+
 ## 跨平台打包
 
 ```bash

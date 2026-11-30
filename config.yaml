@@ -11,6 +11,16 @@ proxy: http://127.0.0.1:7891
 javbus:                                                                                                                                                                                 
   proxy: https://proxy.fithub.top
 
+r18:
+  enabled: true
+  dump_url: https://r18.dev/dumps/latest
+  directory: data/r18
+  sync_interval: 24h
+  sync_timeout: 3h
+  sync_on_start: true
+  keep_snapshots: 2
+  proxy: ""
+
 ffmpeg:
   bin: ffmpeg
   cache_dir: data/cache

@@ -6,6 +6,7 @@ import (
 
 	nfo "github.com/family-flix/api/cmd/nfo"
 	pwd "github.com/family-flix/api/cmd/pwd"
+	"github.com/family-flix/api/cmd/r18sync"
 	restart "github.com/family-flix/api/cmd/restart"
 	server "github.com/family-flix/api/cmd/server"
 	"github.com/family-flix/api/cmd/status"
@@ -17,7 +18,7 @@ var version = "dev"
 func main() {
 	if len(os.Args) < 2 {
 		fmt.Println("Usage: flixapi <command> [args...]")
-		fmt.Println("Commands: server, pwd, nfo, version, restart, status")
+		fmt.Println("Commands: server, pwd, nfo, r18-sync, version, restart, status")
 		os.Exit(1)
 	}
 
@@ -36,6 +37,8 @@ func main() {
 		pwd.Main()
 	case "nfo":
 		nfo.Main()
+	case "r18-sync":
+		r18sync.Main()
 	case "restart":
 		restart.Main()
 	case "status":

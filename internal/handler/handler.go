@@ -3,8 +3,10 @@ package handler
 import (
 	"io/fs"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/labstack/echo/v4"
 	"gorm.io/gorm"
@@ -13,6 +15,7 @@ import (
 	"github.com/family-flix/api/internal/repository"
 	"github.com/family-flix/api/internal/service"
 	"github.com/family-flix/api/pkg/ffmpeg"
+	"github.com/family-flix/api/pkg/r18"
 )
 
 type BaseHandler struct {
@@ -26,7 +29,7 @@ func (h *BaseHandler) NewContext(ec echo.Context) Context {
 	return NewEchoContext(ec, h.db, h.baseDir, h.cacheDir, h.ffmpegBin)
 }
 
-func SetupRouter(e *echo.Echo, db *gorm.DB, baseDir, cache_dir, ffmpeg_bin string, localFileIgnoreNames []string) {
+func SetupRouter(e *echo.Echo, db *gorm.DB, baseDir, cache_dir, ffmpeg_bin string, localFileIgnoreNames []string, r18_store *r18.Store) {
 	// Dependencies
 	historyRepo := repository.NewHistoryRepository(db)
 	collectionRepo := repository.NewCollectionRepository(db)
@@ -74,11 +77,14 @@ func SetupRouter(e *echo.Echo, db *gorm.DB, baseDir, cache_dir, ffmpeg_bin strin
 	toolHandler := NewToolHandler(toolService, db, baseDir, cache_dir, ffmpeg_bin)
 	wechatHandler := NewWechatHandler(wechatService, historyService, db, baseDir, cache_dir, ffmpeg_bin)
 	analysisHandler := NewAnalysisHandler(db, baseDir, cache_dir, ffmpeg_bin)
+	r18Handler := NewR18Handler(r18_store, db, baseDir, cache_dir, ffmpeg_bin)
 
 	e.GET("/api/ping", commonHandler.Ping)
 	e.GET("/favicon.ico", commonHandler.Favicon)
 	e.GET("/api/proxy", commonHandler.Proxy)
 	e.GET("/api/proxy/javbus", commonHandler.ProxyJavbus)
+	e.GET("/api/v2/r18/status", r18Handler.Status)
+	e.GET("/api/v2/r18/videos/:id", r18Handler.Lookup)
 
 	e.POST("/api/admin/user/login", adminUserHandler.Login)
 	e.POST("/api/admin/user/register", adminUserHandler.Register)
@@ -187,6 +193,7 @@ func SetupRouter(e *echo.Echo, db *gorm.DB, baseDir, cache_dir, ffmpeg_bin strin
 	e.POST("/api/v2/admin/report/reply", reportHandler.Reply)
 	e.POST("/api/v2/admin/settings/profile", settingsHandler.Profile)
 	e.POST("/api/v2/admin/settings/update", settingsHandler.Update)
+	e.POST("/api/v2/admin/r18/sync", r18Handler.Sync)
 	e.POST("/api/v2/parsed_media/match_profile", adminMediaHandler.AdminParsedMediaMatchProfile)
 
 	e.POST("/api/v2/drive/file/add", adminDriveHandler.FileAdd)
@@ -272,9 +279,31 @@ func SetupRouter(e *echo.Echo, db *gorm.DB, baseDir, cache_dir, ffmpeg_bin strin
 	ff := ffmpeg.New(ffmpeg_bin, cache_dir)
 
 	e.GET("/api/v2/preview", func(c echo.Context) error {
-		filePath := c.QueryParam("path")
-		if filePath == "" {
+		rawPath, ok := func(rawQuery string) (string, bool) {
+			for rawQuery != "" {
+				part := rawQuery
+				if i := strings.IndexByte(rawQuery, '&'); i >= 0 {
+					part = rawQuery[:i]
+					rawQuery = rawQuery[i+1:]
+				} else {
+					rawQuery = ""
+				}
+				if part == "" {
+					continue
+				}
+				k, v, _ := strings.Cut(part, "=")
+				if k == "path" {
+					return v, true
+				}
+			}
+			return "", false
+		}(c.QueryString())
+		if !ok || rawPath == "" {
 			return c.JSON(400, R{"code": 400, "msg": "missing path"})
+		}
+		filePath, err := url.QueryUnescape(rawPath)
+		if err != nil || filePath == "" {
+			return c.JSON(400, R{"code": 400, "msg": "invalid path"})
 		}
 		if ff.Available() && isVideo(filePath) && !ffmpeg.CheckMoovPosition(filePath) {
 			cached := ff.FaststartPath(filePath)
