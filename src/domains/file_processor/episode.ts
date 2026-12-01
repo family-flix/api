@@ -168,44 +168,42 @@ export class EpisodeFileProcessor extends BaseDomain<TheTypesOfEvents> {
     if (existing_source.type === MediaTypes.Movie && !existing_source.media_source_id) {
       // 原先是电影，重新索引后认为是剧集
       try {
-        await store.prisma.parsed_media_source.delete({
-          where: {
-            id: existing_source.id,
-          },
-        });
-        if (existing_source.parsed_media) {
-          await store.prisma.parsed_media.delete({
-            where: {
-              id: existing_source.parsed_media.id,
+        const updated = await store.prisma.$transaction(async (tx: Pick<DataStore["prisma"], "parsed_media_source" | "parsed_media">) => {
+          const created_parsed_media = await this.add_parsed_media(data, tx);
+          const updated = await tx.parsed_media_source.update({
+            where: { id: existing_source.id },
+            data: {
+              type: MediaTypes.Season,
+              name: tv.name,
+              original_name: tv.original_name || null,
+              season_text: season.season_text,
+              episode_text: episode.episode_text,
+              file_id: episode.file_id,
+              file_name: episode.file_name,
+              parent_file_id: episode.parent_file_id,
+              parent_paths: episode.parent_paths,
+              size: episode.size,
+              md5: episode.md5,
+              cause_job_id: this.options.unique_id,
+              can_search: 1,
+              updated: dayjs().toISOString(),
+              parsed_media_id: created_parsed_media.id,
+              user_id,
+              drive_id,
             },
           });
-        }
-        const created_parsed_media = await this.add_parsed_media(data);
-        const created = await store.prisma.parsed_media_source.create({
-          data: {
-            id: r_id(),
-            type: MediaTypes.Season,
-            name: tv.name,
-            original_name: tv.original_name || null,
-            season_text: season.season_text,
-            episode_text: episode.episode_text,
-            file_id: episode.file_id,
-            file_name: episode.file_name,
-            parent_file_id: episode.parent_file_id,
-            parent_paths: episode.parent_paths,
-            size: episode.size,
-            md5: episode.md5,
-            cause_job_id: this.options.unique_id,
-            parsed_media_id: created_parsed_media.id,
-            user_id,
-            drive_id,
-          },
+          // 原分组可能仍有其他文件引用，只清理此次转换产生的空分组。
+          if (existing_source.parsed_media_id) {
+            await tx.parsed_media.deleteMany({
+              where: { id: existing_source.parsed_media_id, parsed_sources: { none: {} } },
+            });
+          }
+          return updated;
         });
-        return Result.Ok(created);
-        // this.emit(Events.Print, Article.build_line([`[${prefix}]`, "创建剧集成功2"]));
+        return Result.Ok(updated);
       } catch (err) {
         const e = err as Error;
-        this.emit(Events.Print, Article.build_line([`[${prefix}]`, "删除已存在的电影文件失败，因为", e.message]));
+        this.emit(Events.Print, Article.build_line([`[${prefix}]`, "更新已存在的电影文件失败，因为", e.message]));
       }
       return Result.Err("未知错误207");
     }
@@ -275,7 +273,7 @@ export class EpisodeFileProcessor extends BaseDomain<TheTypesOfEvents> {
     // log(`[${prefix}]`, "视频文件没有变更");
     return Result.Ok(existing_source);
   }
-  async add_parsed_media(data: SearchedEpisode) {
+  async add_parsed_media(data: SearchedEpisode, prisma: Pick<DataStore["prisma"], "parsed_media"> = this.store.prisma) {
     const {
       tv: { name, original_name },
       season,
@@ -308,14 +306,14 @@ export class EpisodeFileProcessor extends BaseDomain<TheTypesOfEvents> {
       // drive_id: this.options.drive_id,
       user_id: this.options.user_id,
     };
-    const existing_parsed_media = await this.store.prisma.parsed_media.findFirst({
+    const existing_parsed_media = await prisma.parsed_media.findFirst({
       where,
     });
     if (existing_parsed_media) {
       return existing_parsed_media;
     }
     const n = name || original_name;
-    const created = await this.store.prisma.parsed_media.create({
+    const created = await prisma.parsed_media.create({
       data: {
         id: r_id(),
         type: MediaTypes.Season,
