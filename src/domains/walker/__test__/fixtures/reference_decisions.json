@@ -1,0 +1,1102 @@
+[
+  {
+    "parents": [
+      "tv",
+      "名称",
+      "S01"
+    ],
+    "filename": "1080p.mkv",
+    "expected": null,
+    "issue": "error1"
+  },
+  {
+    "parents": [
+      "tv",
+      "名称",
+      "S01"
+    ],
+    "filename": "名称二.mkv",
+    "expected": {
+      "kind": 2,
+      "name": "名称二",
+      "originalName": null,
+      "seasonText": null,
+      "episodeText": null,
+      "year": null,
+      "diagnostic": "movie1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "1080p",
+      "S01"
+    ],
+    "filename": "E01.mkv",
+    "expected": null,
+    "issue": "error3"
+  },
+  {
+    "parents": [
+      "tv",
+      "1080p",
+      "S01"
+    ],
+    "filename": "S01.E01.mkv",
+    "expected": null,
+    "issue": "error5"
+  },
+  {
+    "parents": [
+      "tv",
+      "名称",
+      "S01"
+    ],
+    "filename": "E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "名称"
+    ],
+    "filename": "名称.S01.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal10"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "名称"
+    ],
+    "filename": "E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": null,
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal2"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "名称",
+      "S01"
+    ],
+    "filename": "名称.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal3"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "名称"
+    ],
+    "filename": "名称.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": null,
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal4"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "S01"
+    ],
+    "filename": "名称.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": null,
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal5"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "名称",
+      "S01"
+    ],
+    "filename": "S01.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal6"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "名称"
+    ],
+    "filename": "S01.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal7"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "S02"
+    ],
+    "filename": "名称.S01.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal8"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "名称",
+      "S01"
+    ],
+    "filename": "名称.S01.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal9"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "名称"
+    ],
+    "filename": "名称二.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称二",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "tip1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "名称",
+      "S02"
+    ],
+    "filename": "S01.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "tip2"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "名称",
+      "S02"
+    ],
+    "filename": "名称.S01.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "tip3"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "名称二",
+      "S01"
+    ],
+    "filename": "名称.S01.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "tip4"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "名称二",
+      "S02"
+    ],
+    "filename": "名称.S01.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "tip5"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "tv",
+      "名称二"
+    ],
+    "filename": "名称.S01.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "tip6"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root"
+    ],
+    "filename": "E01.mkv",
+    "expected": null,
+    "issue": "error3"
+  },
+  {
+    "parents": [
+      "root"
+    ],
+    "filename": "S01E01.mkv",
+    "expected": null,
+    "issue": "error5"
+  },
+  {
+    "parents": [
+      "root"
+    ],
+    "filename": "名称.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": null,
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal5"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root"
+    ],
+    "filename": "名称.S01E01.2023.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": "2023",
+      "diagnostic": "normal8"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root"
+    ],
+    "filename": "名称二.S02E03.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称二",
+      "originalName": null,
+      "seasonText": "S02",
+      "episodeText": "E03",
+      "year": null,
+      "diagnostic": "normal8"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root"
+    ],
+    "filename": "Movie.2020.mkv",
+    "expected": {
+      "kind": 2,
+      "name": "",
+      "originalName": "Movie",
+      "seasonText": null,
+      "episodeText": null,
+      "year": "2020",
+      "diagnostic": "movie1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root"
+    ],
+    "filename": "1080p.mkv",
+    "expected": null,
+    "issue": "error1"
+  },
+  {
+    "parents": [
+      "root"
+    ],
+    "filename": "Wild.Bloom.S01E03.2022.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "",
+      "originalName": "Wild.Bloom",
+      "seasonText": "S01",
+      "episodeText": "E03",
+      "year": "2022",
+      "diagnostic": "normal8"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root"
+    ],
+    "filename": "20231212.mp4",
+    "expected": null,
+    "issue": "error3"
+  },
+  {
+    "parents": [
+      "root"
+    ],
+    "filename": "SP01.mp4",
+    "expected": null,
+    "issue": "error5"
+  },
+  {
+    "parents": [
+      "root",
+      "名称"
+    ],
+    "filename": "E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": null,
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal2"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称"
+    ],
+    "filename": "S01E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal7"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称"
+    ],
+    "filename": "名称.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": null,
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal4"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称"
+    ],
+    "filename": "名称.S01E01.2023.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": "2023",
+      "diagnostic": "normal10"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称"
+    ],
+    "filename": "名称二.S02E03.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称二",
+      "originalName": null,
+      "seasonText": "S02",
+      "episodeText": "E03",
+      "year": null,
+      "diagnostic": "tip6"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称"
+    ],
+    "filename": "Movie.2020.mkv",
+    "expected": {
+      "kind": 2,
+      "name": "",
+      "originalName": "Movie",
+      "seasonText": null,
+      "episodeText": null,
+      "year": "2020",
+      "diagnostic": "movie1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称"
+    ],
+    "filename": "1080p.mkv",
+    "expected": {
+      "kind": 2,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": null,
+      "episodeText": null,
+      "year": null,
+      "diagnostic": "movie1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称"
+    ],
+    "filename": "Wild.Bloom.S01E03.2022.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "",
+      "originalName": "Wild.Bloom",
+      "seasonText": "S01",
+      "episodeText": "E03",
+      "year": "2022",
+      "diagnostic": "tip6"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称"
+    ],
+    "filename": "20231212.mp4",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": null,
+      "episodeText": "20231212",
+      "year": null,
+      "diagnostic": "normal2"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称"
+    ],
+    "filename": "SP01.mp4",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "SP",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal7"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称",
+      "S01"
+    ],
+    "filename": "E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称",
+      "S01"
+    ],
+    "filename": "S01E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal6"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称",
+      "S01"
+    ],
+    "filename": "名称.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal3"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称",
+      "S01"
+    ],
+    "filename": "名称.S01E01.2023.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": "2023",
+      "diagnostic": "normal9"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称",
+      "S01"
+    ],
+    "filename": "名称二.S02E03.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称二",
+      "originalName": null,
+      "seasonText": "S02",
+      "episodeText": "E03",
+      "year": null,
+      "diagnostic": "tip5"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称",
+      "S01"
+    ],
+    "filename": "Movie.2020.mkv",
+    "expected": {
+      "kind": 2,
+      "name": "",
+      "originalName": "Movie",
+      "seasonText": null,
+      "episodeText": null,
+      "year": "2020",
+      "diagnostic": "movie1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称",
+      "S01"
+    ],
+    "filename": "1080p.mkv",
+    "expected": null,
+    "issue": "error1"
+  },
+  {
+    "parents": [
+      "root",
+      "名称",
+      "S01"
+    ],
+    "filename": "Wild.Bloom.S01E03.2022.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "",
+      "originalName": "Wild.Bloom",
+      "seasonText": "S01",
+      "episodeText": "E03",
+      "year": "2022",
+      "diagnostic": "tip4"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称",
+      "S01"
+    ],
+    "filename": "20231212.mp4",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "20231212",
+      "year": null,
+      "diagnostic": "normal1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称",
+      "S01"
+    ],
+    "filename": "SP01.mp4",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "SP",
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "tip2"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称.S02.2022"
+    ],
+    "filename": "E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S02",
+      "episodeText": "E01",
+      "year": "2022",
+      "diagnostic": "normal1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称.S02.2022"
+    ],
+    "filename": "S01E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": "2022",
+      "diagnostic": "tip2"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称.S02.2022"
+    ],
+    "filename": "名称.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S02",
+      "episodeText": "E01",
+      "year": "2022",
+      "diagnostic": "normal3"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称.S02.2022"
+    ],
+    "filename": "名称.S01E01.2023.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": "2023",
+      "diagnostic": "tip3"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称.S02.2022"
+    ],
+    "filename": "名称二.S02E03.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称二",
+      "originalName": null,
+      "seasonText": "S02",
+      "episodeText": "E03",
+      "year": null,
+      "diagnostic": "tip4"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称.S02.2022"
+    ],
+    "filename": "Movie.2020.mkv",
+    "expected": {
+      "kind": 2,
+      "name": "",
+      "originalName": "Movie",
+      "seasonText": null,
+      "episodeText": null,
+      "year": "2020",
+      "diagnostic": "movie1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称.S02.2022"
+    ],
+    "filename": "1080p.mkv",
+    "expected": {
+      "kind": 2,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": null,
+      "episodeText": null,
+      "year": "2022",
+      "diagnostic": "movie1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称.S02.2022"
+    ],
+    "filename": "Wild.Bloom.S01E03.2022.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "",
+      "originalName": "Wild.Bloom",
+      "seasonText": "S01",
+      "episodeText": "E03",
+      "year": "2022",
+      "diagnostic": "tip5"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称.S02.2022"
+    ],
+    "filename": "20231212.mp4",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S02",
+      "episodeText": "20231212",
+      "year": "2022",
+      "diagnostic": "normal1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "名称.S02.2022"
+    ],
+    "filename": "SP01.mp4",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "SP",
+      "episodeText": "E01",
+      "year": "2022",
+      "diagnostic": "tip2"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "1080p",
+      "S02"
+    ],
+    "filename": "E01.mkv",
+    "expected": null,
+    "issue": "error3"
+  },
+  {
+    "parents": [
+      "root",
+      "1080p",
+      "S02"
+    ],
+    "filename": "S01E01.mkv",
+    "expected": null,
+    "issue": "error5"
+  },
+  {
+    "parents": [
+      "root",
+      "1080p",
+      "S02"
+    ],
+    "filename": "名称.E01.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": null,
+      "episodeText": "E01",
+      "year": null,
+      "diagnostic": "normal5"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "1080p",
+      "S02"
+    ],
+    "filename": "名称.S01E01.2023.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称",
+      "originalName": null,
+      "seasonText": "S01",
+      "episodeText": "E01",
+      "year": "2023",
+      "diagnostic": "normal8"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "1080p",
+      "S02"
+    ],
+    "filename": "名称二.S02E03.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "名称二",
+      "originalName": null,
+      "seasonText": "S02",
+      "episodeText": "E03",
+      "year": null,
+      "diagnostic": "normal8"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "1080p",
+      "S02"
+    ],
+    "filename": "Movie.2020.mkv",
+    "expected": {
+      "kind": 2,
+      "name": "",
+      "originalName": "Movie",
+      "seasonText": null,
+      "episodeText": null,
+      "year": "2020",
+      "diagnostic": "movie1"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "1080p",
+      "S02"
+    ],
+    "filename": "1080p.mkv",
+    "expected": null,
+    "issue": "error1"
+  },
+  {
+    "parents": [
+      "root",
+      "1080p",
+      "S02"
+    ],
+    "filename": "Wild.Bloom.S01E03.2022.mkv",
+    "expected": {
+      "kind": 1,
+      "name": "",
+      "originalName": "Wild.Bloom",
+      "seasonText": "S01",
+      "episodeText": "E03",
+      "year": "2022",
+      "diagnostic": "normal8"
+    },
+    "issue": null
+  },
+  {
+    "parents": [
+      "root",
+      "1080p",
+      "S02"
+    ],
+    "filename": "20231212.mp4",
+    "expected": null,
+    "issue": "error3"
+  },
+  {
+    "parents": [
+      "root",
+      "1080p",
+      "S02"
+    ],
+    "filename": "SP01.mp4",
+    "expected": null,
+    "issue": "error5"
+  }
+]

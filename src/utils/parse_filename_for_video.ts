@@ -32,6 +32,15 @@ export const VIDEO_KEY_NAME_MAP = {
 export type VideoKeys = keyof typeof VIDEO_KEY_NAME_MAP;
 export const VIDEO_ALL_KEYS = Object.keys(VIDEO_KEY_NAME_MAP) as VideoKeys[];
 export type ParsedVideoInfo = Record<VideoKeys, string>;
+
+/** Only use this hint with multiple numbered videos in the same directory. */
+export function parse_numbered_chinese_episode(filename: string): string | null {
+  const matched = filename.match(/^([0-9]+) ?[\p{Script=Han}]/u);
+  if (!matched) return null;
+  const number = Number(matched[1]);
+  if (!Number.isSafeInteger(number)) return null;
+  return `E${String(number).padStart(2, "0")}`;
+}
 /**
  * 从一个文件名中解析出影视剧信息
  * @param filename

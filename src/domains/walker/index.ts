@@ -10,12 +10,14 @@ import {
   format_episode_number,
   format_season_number,
   parse_filename_for_video,
+  parse_numbered_chinese_episode,
 } from "@/utils/parse_filename_for_video";
 import { is_img_file, is_nfo_file, is_subtitle_file, is_video_file, noop, promise_noop, sleep } from "@/utils/index";
 import { MutableRecordV2 } from "@/types/index";
 import { MediaTypes } from "@/constants/index";
 
 import { is_tv_nfo } from "./utils";
+import { numbered_movie_episodes } from "./movie_grouping";
 
 export type SearchedEpisode = {
   tv: {
@@ -96,6 +98,7 @@ type ArchivedMovie = {
   name: string;
   original_name: string;
 };
+type PendingMovie = { movie: SearchedMovie; archived: ArchivedMovie; file: File };
 type PendingFile = {
   file_id: string;
   name: string;
@@ -357,7 +360,9 @@ export class FolderWalker extends BaseDomain<TheTypesOfEvents> {
       original_name: string;
       season: string;
       year: string;
-    }[] = []
+    }[] = [],
+    numbered_episode?: string,
+    directory_movies?: PendingMovie[]
   ) {
     const { id: file_id, type, name, size, parent_file_id, md5 } = data;
     // console.log("[DOMAIN]walker - walk", file_id, name, parents);
@@ -426,6 +431,7 @@ export class FolderWalker extends BaseDomain<TheTypesOfEvents> {
       );
       const folder = data as Folder;
       await (async () => {
+        const children: (File | Folder)[] = [];
         do {
           if (this.delay) {
             await sleep(this.delay);
@@ -440,29 +446,31 @@ export class FolderWalker extends BaseDomain<TheTypesOfEvents> {
             // @todo listen error and notice
             continue;
           }
-          for (let i = 0; i < r.data.length; i += 1) {
-            const file = r.data[i];
-            const { name: parsed_name, original_name, season, year } = parsed_info;
-            const parent_folders = parents
-              .map((p) => {
-                return { ...p };
-              })
-              .concat({
-                file_id,
-                file_name: name,
-                name: parsed_name,
-                original_name,
-                season,
-                year,
-              });
-            await this.walk(file, parent_folders);
-            await (async () => {
-              if (file instanceof Folder) {
-                await this.handle_folder_after_walk(file);
-              }
-            })();
-          }
+          children.push(...r.data);
         } while (folder.next_marker);
+        // Wait for every page: the second numbered episode may be on another page.
+        const numbered = new Map(
+          children
+            .filter((file) => file.type === "file" && is_video_file(file.name))
+            .map((file) => [file.id, parse_numbered_chinese_episode(file.name)] as const)
+            .filter((entry): entry is readonly [string, string] => entry[1] !== null)
+        );
+        const is_series = new Set(numbered.values()).size > 1;
+        const movies: PendingMovie[] = [];
+        const parent_folders = parents.map((parent) => ({ ...parent })).concat({
+          file_id, file_name: name, name: parsed_info.name, original_name: parsed_info.original_name,
+          season: parsed_info.season, year: parsed_info.year,
+        });
+        for (let i = 0; i < children.length; i += 1) {
+          const file = children[i];
+          await this.walk(file, parent_folders, is_series ? numbered.get(file.id) : undefined, movies);
+          await (async () => {
+            if (file instanceof Folder) {
+              await this.handle_folder_after_walk(file);
+            }
+          })();
+        }
+        await this.process_directory_movies(movies, parent_folders);
       })();
       return;
     }
@@ -551,77 +559,42 @@ export class FolderWalker extends BaseDomain<TheTypesOfEvents> {
           // _start_folder_id: start_folder_id,
         };
       }
-      if (!parsed_info.episode) {
-        const last_parent = parents.slice(-1)[0];
-        if (!parsed_info.name && !parsed_info.original_name) {
-          const reason = "影片文件未包含集数信息";
-          if (!last_parent?.name) {
-            await this.on_error({
-              file_id,
-              name,
-              parent_paths,
-              _position: "error1",
-            });
-            /**
-             * 如果一个文件既没有集数，也没有名字，视为无效文件
-             * __root/name1/s01/empty.mp4@@错误影片1
-             */
-            // this.log(chalk.redBright("[ERROR]"), "error1", name, reason);
-            return;
-          }
-          await this.on_movie({
-            file_id,
-            file_name: name,
-            name: last_parent?.name,
-            original_name: last_parent?.original_name,
-            year: parsed_info.year || last_parent?.year,
-            parent_paths,
-            parent_file_id,
-            size,
-            md5,
-            _position: "movie1",
+      if (numbered_episode) {
+        const parent = parents[parents.length - 1];
+        const inherited = this.find_season_and_tv_folder(parents);
+        const tv = parent?.name || parent?.original_name ? parent : inherited?.tv;
+        if (tv) {
+          const season = parent?.season || inherited?.season?.season || DEFAULT_SEASON_NUMBER;
+          const tasks = create_tasks({
+            tv,
+            season: { season },
+            episode: { episode: numbered_episode, year: parent?.year || parsed_info.year },
+            _position: "numbered_chinese_siblings",
           });
-          await this.handle_movie(
-            generate_movie({
-              name: last_parent?.name,
-              original_name: last_parent?.original_name,
-            }),
-            data
-          );
+          await this.on_episode(tasks);
+          await this.handle_episode(generate_episode({ ...tv, season, episode: numbered_episode }), data);
           return;
         }
-        await this.on_movie({
-          file_id,
-          file_name: name,
-          name: parsed_info.name,
-          original_name: parsed_info.original_name,
+      }
+      if (!parsed_info.episode) {
+        const last_parent = parents.slice(-1)[0];
+        const has_name = !!(parsed_info.name || parsed_info.original_name);
+        if (!has_name && !last_parent?.name) {
+          await this.on_error({ file_id, name, parent_paths, _position: "error1" });
+          return;
+        }
+        const movie: SearchedMovie = {
+          file_id, file_name: name, parent_paths, parent_file_id, size, md5,
+          name: has_name ? parsed_info.name : last_parent.name,
+          original_name: has_name ? parsed_info.original_name : last_parent.original_name,
           year: parsed_info.year || last_parent?.year,
-          parent_paths,
-          parent_file_id,
-          size,
-          md5,
           _position: "movie1",
-        });
-        await this.handle_movie(
-          generate_movie({
-            name: last_parent?.name,
-            original_name: last_parent?.original_name,
-          }),
-          data
-        );
-        // const reason = "可能是电影";
-        // await this.on_error({
-        //   file_id,
-        //   name,
-        //   parent_paths,
-        //   _position: "error2",
-        // });
-        /**
-         * 没有 episode_number 但是有名字
-         * 比如现在有 tv 文件夹里面可能包含一些 MV，这些 MV 是视频，但不是剧集。应该认为是「电影」，后面当做电影去查询，查询不到再认为属于异常数据好了
-         * __root/name1/s01/name2.mp4@@错误影片2（可能是电影）
-         */
-        // this.log(chalk.redBright("[ERROR]"), "error2", name, reason);
+        };
+        const pending = { movie, file: data as File, archived: generate_movie({
+          name: last_parent?.name, original_name: last_parent?.original_name,
+        }) };
+        if (directory_movies) directory_movies.push(pending);
+        else await this.process_directory_movies([pending], parents);
         return;
       }
       if (!parsed_info.season) {
@@ -1569,6 +1542,41 @@ export class FolderWalker extends BaseDomain<TheTypesOfEvents> {
     }
     return null;
   }
+  /** Finalize direct-child movies before persistence callbacks and NFO association. */
+  private async process_directory_movies(movies: PendingMovie[], parents: ParentFolder[]) {
+    const episodes = numbered_movie_episodes(movies.map((entry) => entry.movie));
+    const parent = parents[parents.length - 1];
+    const inherited = this.find_season_and_tv_folder(parents);
+    const tv = parent?.name || parent?.original_name ? parent : inherited?.tv;
+    const season = parent?.season || inherited?.season?.season || DEFAULT_SEASON_NUMBER;
+    for (const entry of movies) {
+      if (this.need_stop) return;
+      const { movie, file } = entry;
+      const episode = episodes.get(movie.file_id);
+      if (!tv || !episode) {
+        await this.on_movie(movie);
+        await this.handle_movie(entry.archived, file);
+        continue;
+      }
+      await this.on_episode({
+        tv: { name: tv.name, original_name: tv.original_name, file_id: tv.file_id, file_name: tv.file_name },
+        season: { season_text: season },
+        episode: {
+          file_id: movie.file_id, file_name: movie.file_name,
+          parent_file_id: movie.parent_file_id, parent_paths: movie.parent_paths,
+          parent_ids: parents.map((item) => item.file_id).join("/"),
+          season_text: season, episode_text: episode, year: movie.year, size: movie.size, md5: movie.md5,
+        },
+        _position: "numbered_movie_siblings",
+      });
+      await this.handle_episode({
+        file_id: movie.file_id, file_name: movie.file_name,
+        file_path: [movie.parent_paths, movie.file_name].filter(Boolean).join("/"),
+        name: tv.name, original_name: tv.original_name, season, episode,
+      }, file);
+    }
+  }
+
   async handle_episode(episode: ArchivedEpisode, data: File) {
     data.push_episodes([episode]);
     // if (this.pending_files.length === 0) {
