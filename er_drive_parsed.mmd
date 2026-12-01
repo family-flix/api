@@ -49,7 +49,7 @@ erDiagram
     User ||--o{ SharedFile : owns
     Drive ||--o{ SharedFileInProgress : on
     User ||--o{ SharedFileInProgress : owns
-    
+
     DriveToken {
       String id PK
       DateTime created - 创建时间
@@ -118,7 +118,7 @@ erDiagram
       String data - JSON统计
       String user_id FK
     }
-    
+
     Subtitle {
       String id PK
       DateTime created - 创建时间
@@ -143,7 +143,7 @@ erDiagram
       String media_source_id? FK
       String user_id FK
     }
-    
+
     ParsedTV {
       String id PK
       DateTime created - 创建时间
@@ -248,7 +248,7 @@ erDiagram
       String drive_id FK
       String user_id FK
     }
-    
+
     BindForParsedTV {
       String id PK
       DateTime created - 创建时间
