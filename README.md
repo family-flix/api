@@ -239,6 +239,8 @@ CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -o flixapi-windows-amd64.exe ./
 
 ## 相关项目
 
+JS 刮削规则与验证方式见 [编号中文剧集识别](docs/analysis-numbered-episodes.md)。
+
 - [视频播放移动端](https://github.com/family-flix/mobile1)
 - [视频播放小程序](https://github.com/family-flix/weapp)
 - [视频播放桌面端](https://github.com/family-flix/pc2)

@@ -1,0 +1,1088 @@
+erDiagram
+    Collection ||--o{ CollectionMovie : ref
+    Collection ||--o{ CollectionSeason : ref
+    Collection ||--o{ CollectionTV : ref
+    CollectionV2 ||--o{ CollectionV2Media : ref
+    Drive ||--o{ BindForParsedTV : ref
+    Drive ||--o{ DriveCheckIn : ref
+    Drive ||--o{ File : ref
+    Drive ||--o{ ParsedEpisode : ref
+    Drive ||--o{ ParsedMedia : ref
+    Drive ||--o{ ParsedMovie : ref
+    Drive ||--o{ ParsedSeason : ref
+    Drive ||--o{ ParsedSource : ref
+    Drive ||--o{ ParsedTV : ref
+    Drive ||--o{ ResourceSyncTask : ref
+    Drive ||--o{ SharedFileInProgress : ref
+    Drive ||--o{ Subtitle : ref
+    Drive ||--o{ TmpFile : ref
+    DriveToken ||--o{ Drive : ref
+    Episode ||--o{ ParsedEpisode : ref
+    Episode ||--o{ PlayHistory : ref
+    Episode ||--o{ Report : ref
+    Episode ||--o{ Subtitle : ref
+    EpisodeProfile ||--o{ Episode : ref
+    Media ||--o{ CollectionV2Media : ref
+    Media ||--o{ InvalidMedia : ref
+    Media ||--o{ MediaSource : ref
+    Media ||--o{ MemberFavorite : ref
+    Media ||--o{ PlayHistoryV2 : ref
+    Media ||--o{ ReportV2 : ref
+    Media ||--o{ ResourceSyncTask : ref
+    Media ||--o{ SharedMediaV2 : ref
+    MediaCountry ||--o{ MediaCountryRelation : ref
+    MediaCountry ||--o{ _MediaCountryToMediaProfile : ref
+    MediaGenre ||--o{ MediaGenreRelation : ref
+    MediaGenre ||--o{ _MediaGenreToMediaProfile : ref
+    MediaProfile ||--o{ Media : ref
+    MediaProfile ||--o{ MediaCountryRelation : ref
+    MediaProfile ||--o{ MediaGenreRelation : ref
+    MediaProfile ||--o{ MediaSourceProfile : ref
+    MediaProfile ||--o{ ParsedMedia : ref
+    MediaProfile ||--o{ Person : ref
+    MediaProfile ||--o{ _MediaCountryToMediaProfile : ref
+    MediaProfile ||--o{ _MediaGenreToMediaProfile : ref
+    MediaSeriesProfile ||--o{ MediaProfile : ref
+    MediaSource ||--o{ InvalidMediaSource : ref
+    MediaSource ||--o{ MemberDiary : ref
+    MediaSource ||--o{ ParsedSource : ref
+    MediaSource ||--o{ PlayHistoryV2 : ref
+    MediaSource ||--o{ ReportV2 : ref
+    MediaSource ||--o{ SubtitleV2 : ref
+    MediaSourceProfile ||--o{ MediaSource : ref
+    Member ||--o{ AuthCode : ref
+    Member ||--o{ AuthQRCode : ref
+    Member ||--o{ InvitationCode : ref
+    Member ||--o{ Member : ref
+    Member ||--o{ MemberAuthentication : ref
+    Member ||--o{ MemberDiary : ref
+    Member ||--o{ MemberFavorite : ref
+    Member ||--o{ MemberInvite : ref
+    Member ||--o{ MemberNotification : ref
+    Member ||--o{ MemberSetting : ref
+    Member ||--o{ MemberToken : ref
+    Member ||--o{ PlayHistory : ref
+    Member ||--o{ PlayHistoryV2 : ref
+    Member ||--o{ Report : ref
+    Member ||--o{ ReportV2 : ref
+    Member ||--o{ SharedMedia : ref
+    Member ||--o{ SharedMediaV2 : ref
+    MemberInvite ||--o{ Member : ref
+    Movie ||--o{ CollectionMovie : ref
+    Movie ||--o{ ParsedMovie : ref
+    Movie ||--o{ PlayHistory : ref
+    Movie ||--o{ Report : ref
+    Movie ||--o{ SharedMedia : ref
+    Movie ||--o{ Subtitle : ref
+    MovieProfile ||--o{ Movie : ref
+    Output ||--o{ AsyncTask : ref
+    Output ||--o{ OutputLine : ref
+    ParsedMedia ||--o{ ParsedSource : ref
+    ParsedTV ||--o{ ParsedEpisode : ref
+    ParsedTV ||--o{ ParsedSeason : ref
+    PersonProfile ||--o{ Person : ref
+    Season ||--o{ BindForParsedTV : ref
+    Season ||--o{ CollectionSeason : ref
+    Season ||--o{ Episode : ref
+    Season ||--o{ ParsedEpisode : ref
+    Season ||--o{ ParsedSeason : ref
+    Season ||--o{ PlayHistory : ref
+    Season ||--o{ Report : ref
+    Season ||--o{ SharedMedia : ref
+    SeasonProfile ||--o{ Season : ref
+    TV ||--o{ CollectionTV : ref
+    TV ||--o{ Episode : ref
+    TV ||--o{ ParsedTV : ref
+    TV ||--o{ PlayHistory : ref
+    TV ||--o{ Report : ref
+    TV ||--o{ Season : ref
+    TVProfile ||--o{ TV : ref
+    TVProfile ||--o{ TVProfileQuick : ref
+    User ||--o{ Account : ref
+    User ||--o{ AsyncTask : ref
+    User ||--o{ AuthCode : ref
+    User ||--o{ AuthQRCode : ref
+    User ||--o{ BindForParsedTV : ref
+    User ||--o{ Collection : ref
+    User ||--o{ CollectionV2 : ref
+    User ||--o{ Credential : ref
+    User ||--o{ Drive : ref
+    User ||--o{ DriveStatistics : ref
+    User ||--o{ Episode : ref
+    User ||--o{ File : ref
+    User ||--o{ InvalidMedia : ref
+    User ||--o{ InvalidMediaSource : ref
+    User ||--o{ Media : ref
+    User ||--o{ MediaErrorNeedProcess : ref
+    User ||--o{ MediaSource : ref
+    User ||--o{ Member : ref
+    User ||--o{ Movie : ref
+    User ||--o{ Notification : ref
+    User ||--o{ Output : ref
+    User ||--o{ ParsedEpisode : ref
+    User ||--o{ ParsedMedia : ref
+    User ||--o{ ParsedMovie : ref
+    User ||--o{ ParsedSeason : ref
+    User ||--o{ ParsedSource : ref
+    User ||--o{ ParsedTV : ref
+    User ||--o{ Permission : ref
+    User ||--o{ Profile : ref
+    User ||--o{ Report : ref
+    User ||--o{ ReportV2 : ref
+    User ||--o{ ResourceSyncTask : ref
+    User ||--o{ Season : ref
+    User ||--o{ Settings : ref
+    User ||--o{ SharedFile : ref
+    User ||--o{ SharedFileInProgress : ref
+    User ||--o{ Statistics : ref
+    User ||--o{ Subtitle : ref
+    User ||--o{ SubtitleV2 : ref
+    User ||--o{ TV : ref
+    User ||--o{ TVLive : ref
+    User ||--o{ TmpFile : ref
+
+    Account {
+      String access_token
+      Int expires_at
+      String id PK
+      String id_token
+      String provider
+      String provider_account_id
+      String refresh_token
+      String scope
+      String session_state
+      String token_type
+      String type
+      String user_id FK
+    }
+
+    AsyncTask {
+      String created
+      String desc
+      String error
+      String id PK
+      Int need_stop
+      String output_id FK
+      Float percent
+      String percent_text
+      Int status
+      Int type
+      String unique_id
+      String updated
+      String user_id FK
+    }
+
+    AuthCode {
+      String created
+      String expires
+      String id PK
+      String member_id FK
+      Int step
+      String text
+      String updated
+      String user_id FK
+    }
+
+    AuthQRCode {
+      String created
+      String expires
+      String id PK
+      String member_id FK
+      Int step
+      String text
+      String updated
+      String user_id FK
+    }
+
+    BindForParsedTV {
+      String created
+      String drive_id FK
+      String file_id
+      String file_id_link_resource
+      String file_name_link_resource
+      String id PK
+      Int in_production
+      Int invalid
+      String name
+      String season_id FK
+      String updated
+      String url
+      String user_id FK
+    }
+
+    Collection {
+      String created
+      String desc
+      String extra
+      Int hidden
+      String id PK
+      String medias
+      String rules
+      Int sort
+      Int status
+      String styles
+      String title
+      Int type
+      String updated
+      String user_id FK
+    }
+
+    CollectionMovie {
+      String collection_id PK FK
+      String movie_id FK
+    }
+
+    CollectionSeason {
+      String collection_id PK FK
+      String season_id FK
+    }
+
+    CollectionTV {
+      String collection_id PK FK
+      String tv_id FK
+    }
+
+    CollectionV2 {
+      String created
+      String desc
+      String extra
+      Int hidden
+      String id PK
+      String rules
+      Int sort
+      Int status
+      String styles
+      String title
+      Int type
+      String updated
+      String user_id FK
+    }
+
+    CollectionV2Media {
+      String collection_v2_id PK FK
+      String media_id FK
+    }
+
+    Credential {
+      String email
+      String id PK
+      String password
+      String salt
+      String user_id FK
+      Int verified
+    }
+
+    Drive {
+      String avatar
+      String created
+      String drive_token_id FK
+      Int hidden
+      String id PK
+      Int invalid
+      String latest_analysis
+      String name
+      String profile
+      String remark
+      String root_folder_id
+      String root_folder_name
+      Int sort
+      Float total_size
+      Int type
+      String unique_id
+      String updated
+      Float used_size
+      String user_id FK
+    }
+
+    DriveCheckIn {
+      String checked_at
+      String created
+      String drive_id FK
+      String id PK
+      String updated
+    }
+
+    DriveStatistics {
+      String created
+      String data
+      String date
+      String id PK
+      String updated
+      String user_id FK
+    }
+
+    DriveToken {
+      String created
+      String data
+      Float expired_at
+      String id PK
+      String updated
+    }
+
+    Episode {
+      String created
+      Int episode_number
+      String episode_text
+      String id PK
+      String profile_id FK
+      String season_id FK
+      String season_text
+      String tip
+      String tv_id FK
+      String updated
+      String user_id FK
+    }
+
+    EpisodeProfile {
+      String air_date
+      String created
+      Int episode_number
+      String id PK
+      String name
+      String overview
+      Int runtime
+      Int season_number
+      Int source
+      String sources
+      String unique_id
+      String updated
+    }
+
+    File {
+      String created
+      String drive_id FK
+      String file_id
+      String id PK
+      String md5
+      String name
+      String parent_file_id
+      String parent_paths
+      Float size
+      Int type
+      String updated
+      String user_id FK
+    }
+
+    InvalidMedia {
+      String created
+      String id PK
+      String media_id FK
+      String profile
+      Int type
+      String updated
+      String user_id FK
+    }
+
+    InvalidMediaSource {
+      String created
+      String id PK
+      String media_source_id FK
+      String profile
+      Int type
+      String updated
+      String user_id FK
+    }
+
+    InvitationCode {
+      String created
+      String expired_at
+      String id PK
+      String invitee_id FK
+      String inviter_id FK
+      String text
+      String updated
+      Int used
+      String used_at
+    }
+
+    Log {
+      String created
+      String id PK
+      String title
+      String updated
+    }
+
+    Media {
+      String created
+      String id PK
+      String profile_id FK
+      String text
+      Int type
+      String updated
+      String user_id FK
+    }
+
+    MediaCountry {
+      String id PK
+      String text
+    }
+
+    MediaCountryRelation {
+      String media_country_id FK
+      String media_profile_id PK FK
+    }
+
+    MediaErrorNeedProcess {
+      String created
+      String id PK
+      String profile
+      Int type
+      String unique_id
+      String updated
+      String user_id FK
+    }
+
+    MediaGenre {
+      Int id PK
+      String text
+    }
+
+    MediaGenreRelation {
+      Int media_genre_id FK
+      String media_profile_id PK FK
+    }
+
+    MediaProfile {
+      String air_date
+      String alias
+      String backdrop_path
+      String created
+      String douban_id
+      String id PK
+      String imdb_id
+      Int in_production
+      String jav_code
+      String name
+      Int order
+      String original_name
+      String overview
+      String poster_path
+      String series_id FK
+      Int source_count
+      String tips
+      String tmdb_id
+      Int type
+      String updated
+      Float vote_average
+    }
+
+    MediaSeriesProfile {
+      String air_date
+      String alias
+      String backdrop_path
+      String created
+      String id PK
+      String name
+      String original_name
+      String overview
+      String poster_path
+      String tmdb_id
+      Int type
+      String updated
+    }
+
+    MediaSource {
+      String created
+      String id PK
+      String media_id FK
+      String profile_id FK
+      String text
+      Int type
+      String updated
+      String user_id FK
+    }
+
+    MediaSourceProfile {
+      String air_date
+      String created
+      String douban_id
+      String id PK
+      String media_profile_id FK
+      String name
+      Int order
+      String original_name
+      String overview
+      Int runtime
+      String still_path
+      String tmdb_id
+      Int type
+      String updated
+    }
+
+    Member {
+      String avatar
+      String created
+      Int delete
+      Int disabled
+      String email
+      String from_invite_id FK
+      String id PK
+      String inviter_id FK
+      String name
+      String permission
+      String remark
+      String updated
+      String user_id FK
+    }
+
+    MemberAuthentication {
+      String created
+      String id PK
+      String member_id FK
+      String provider
+      String provider_arg1
+      String provider_arg2
+      String provider_id
+      String updated
+    }
+
+    MemberDiary {
+      String content
+      String created
+      String day
+      String id PK
+      String media_source_id FK
+      String member_id FK
+      String profile
+      String updated
+    }
+
+    MemberFavorite {
+      String created
+      String id PK
+      String media_id FK
+      String member_id FK
+      Int type
+      String updated
+    }
+
+    MemberInvite {
+      String content
+      Int count_limit
+      String created
+      Int disabled
+      String expired_at
+      String id PK
+      String member_id FK
+      String updated
+    }
+
+    MemberNotification {
+      String content
+      String created
+      String id PK
+      Int is_delete
+      String member_id FK
+      Int status
+      Int type
+      String unique_id
+      String updated
+    }
+
+    MemberSetting {
+      String created
+      String data
+      String id PK
+      String member_id FK
+      String updated
+    }
+
+    MemberToken {
+      String created
+      String expired_at
+      String id PK
+      Int invalid
+      String member_id FK
+      String token
+      String updated
+      Float used
+    }
+
+    Movie {
+      String created
+      String id PK
+      String profile_id FK
+      String tip
+      String updated
+      String user_id FK
+    }
+
+    MovieProfile {
+      String air_date
+      String alias
+      String backdrop_path
+      String created
+      String genres
+      String id PK
+      String name
+      String origin_country
+      String original_language
+      String original_name
+      String overview
+      Float popularity
+      String poster_path
+      Int runtime
+      Int source
+      String sources
+      String unique_id
+      String updated
+      Float vote_average
+      Float vote_count
+    }
+
+    Notification {
+      String content
+      String created
+      String id PK
+      Int is_delete
+      Int status
+      Int type
+      String unique_id
+      String updated
+      String user_id FK
+    }
+
+    Output {
+      String created
+      String filepath
+      String id PK
+      String updated
+      String user_id FK
+    }
+
+    OutputLine {
+      String content
+      String created
+      String id PK
+      String output_id FK
+      String updated
+    }
+
+    ParsedEpisode {
+      Int can_search
+      String created
+      String drive_id FK
+      String episode_id FK
+      String episode_number
+      String file_id
+      String file_name
+      String id PK
+      String md5
+      String name
+      String parent_file_id
+      String parent_paths
+      String parsed_tv_id FK
+      String season_id FK
+      String season_number
+      Float size
+      Int type
+      String updated
+      String user_id FK
+    }
+
+    ParsedMedia {
+      String air_year
+      Int can_search
+      String created
+      String drive_id FK
+      String id PK
+      String media_profile_id FK
+      String name
+      String original_name
+      String season_text
+      Int type
+      String updated
+      String user_id FK
+    }
+
+    ParsedMovie {
+      Int can_search
+      String created
+      String drive_id FK
+      String file_id
+      String file_name
+      String id PK
+      String movie_id FK
+      String name
+      String original_name
+      String parent_file_id
+      String parent_paths
+      Float size
+      Int source
+      Int type
+      String unique_id
+      String updated
+      String user_id FK
+    }
+
+    ParsedSeason {
+      Int can_search
+      String created
+      String drive_id FK
+      String file_id
+      String file_name
+      String id PK
+      String parsed_tv_id FK
+      String season_id FK
+      String season_number
+      String updated
+      String user_id FK
+    }
+
+    ParsedSource {
+      Int can_search
+      String cause_job_id
+      String created
+      String drive_id FK
+      String episode_text
+      String file_id
+      String file_name
+      String id PK
+      String md5
+      String media_source_id FK
+      String name
+      String original_name
+      String parent_file_id
+      String parent_paths
+      String parsed_media_id FK
+      String season_text
+      Float size
+      Int type
+      String updated
+      String user_id FK
+    }
+
+    ParsedTV {
+      Int can_search
+      String created
+      String drive_id FK
+      String file_id
+      String file_name
+      String id PK
+      String name
+      String original_name
+      Int source
+      String tv_id FK
+      String unique_id
+      String updated
+      String user_id FK
+    }
+
+    Permission {
+      String code
+      String created
+      String desc
+      String id PK
+      String updated
+      String user_id FK
+    }
+
+    Person {
+      String created
+      String id PK
+      String known_for_department
+      String media_id FK
+      String name
+      Int order
+      String profile_id FK
+      String updated
+    }
+
+    PersonProfile {
+      String alias
+      String biography
+      String birthday
+      String created
+      String douban_id
+      String id PK
+      String imdb_id
+      String known_for_department
+      String name
+      String place_of_birth
+      String profile
+      String profile_path
+      String tmdb_id
+      String updated
+    }
+
+    PlayHistory {
+      String created
+      Float current_time
+      Float duration
+      String episode_id FK
+      String file_id
+      String id PK
+      String member_id FK
+      String movie_id FK
+      String season_id FK
+      String thumbnail
+      String tv_id FK
+      String updated
+    }
+
+    PlayHistoryV2 {
+      String created
+      Float current_time
+      Float duration
+      String file_id
+      String id PK
+      String media_id FK
+      String media_source_id FK
+      String member_id FK
+      String text
+      String thumbnail_path
+      String updated
+    }
+
+    Profile {
+      String avatar
+      String id PK
+      String nickname
+      String user_id FK
+    }
+
+    Report {
+      String answer
+      String created
+      String data
+      String episode_id FK
+      String id PK
+      String member_id FK
+      String movie_id FK
+      String season_id FK
+      String tv_id FK
+      Int type
+      String updated
+      String user_id FK
+    }
+
+    ReportV2 {
+      String answer
+      String created
+      String data
+      Int hidden
+      String id PK
+      String media_id FK
+      String media_source_id FK
+      String member_id FK
+      String reply_media_id FK
+      Int status
+      Int type
+      String updated
+      String user_id FK
+    }
+
+    ResourceSyncTask {
+      String created
+      String drive_id FK
+      String file_id
+      String file_id_link_resource
+      String file_name_link_resource
+      String id PK
+      Int invalid
+      String media_id FK
+      String name
+      String pwd
+      Int status
+      String updated
+      String url
+      String user_id FK
+    }
+
+    Season {
+      String created
+      String id PK
+      String profile_id FK
+      Int season_number
+      String season_text
+      String tip
+      String tv_id FK
+      String updated
+      String user_id FK
+    }
+
+    SeasonProfile {
+      String air_date
+      String created
+      Int episode_count
+      String id PK
+      String name
+      String overview
+      String poster_path
+      Int season_number
+      Int source
+      String sources
+      String unique_id
+      String updated
+      Float vote_average
+    }
+
+    Settings {
+      String created
+      String detail
+      String id PK
+      String updated
+      String user_id FK
+    }
+
+    SharedFile {
+      String created
+      String id PK
+      String pwd
+      String title
+      String updated
+      String url
+      String user_id FK
+    }
+
+    SharedFileInProgress {
+      String created
+      String drive_id FK
+      String file_id
+      String id PK
+      String name
+      String pwd
+      String updated
+      String url
+      String user_id FK
+    }
+
+    SharedMedia {
+      String created
+      String id PK
+      String member_from_id FK
+      String member_target_id FK
+      String movie_id FK
+      String season_id FK
+      String updated
+      String url
+    }
+
+    SharedMediaV2 {
+      String created
+      String id PK
+      String media_id FK
+      String member_from_id FK
+      String member_target_id FK
+      String updated
+      String url
+    }
+
+    Statistics {
+      String created
+      String data
+      String id PK
+      String updated
+      String user_id FK
+    }
+
+    Subtitle {
+      String created
+      String drive_id FK
+      String episode_id FK
+      String file_id
+      String id PK
+      String language
+      String movie_id FK
+      String name
+      Int type
+      String updated
+      String user_id FK
+    }
+
+    SubtitleV2 {
+      String created
+      String id PK
+      String language
+      String media_source_id FK
+      String name
+      Int type
+      String unique_id
+      String updated
+      String user_id FK
+    }
+
+    TV {
+      String created
+      Int hidden
+      String id PK
+      String profile_id FK
+      String updated
+      String user_id FK
+    }
+
+    TVLive {
+      String created
+      String detail
+      String group_name
+      Int hidden
+      String id PK
+      String logo
+      String name
+      Int order
+      String updated
+      String url
+      String user_id FK
+    }
+
+    TVProfile {
+      String alias
+      String backdrop_path
+      String created
+      Int episode_count
+      String first_air_date
+      String genres
+      String id PK
+      Int in_production
+      String name
+      String origin_country
+      String original_language
+      String original_name
+      String overview
+      Float popularity
+      String poster_path
+      Int season_count
+      Int source
+      String sources
+      String status
+      String unique_id
+      String updated
+      Float vote_average
+      Float vote_count
+    }
+
+    TVProfileQuick {
+      String created
+      String id PK
+      String name
+      String tv_profile_id FK
+      String updated
+    }
+
+    TmpFile {
+      String created
+      String drive_id FK
+      String file_id
+      String id PK
+      String name
+      String parent_paths
+      Float type
+      String updated
+      String user_id FK
+    }
+
+    User {
+      String created
+      String id PK
+      String updated
+    }
+
+    _MediaCountryToMediaProfile {
+      String A PK FK
+      String B FK
+    }
+
+    _MediaGenreToMediaProfile {
+      Int A PK FK
+      String B FK
+    }

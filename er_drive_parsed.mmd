@@ -1,0 +1,302 @@
+erDiagram
+    User ||--o{ Drive : owns
+    DriveToken ||--o{ Drive : token_of
+    Drive ||--o{ File : contains
+    Drive ||--o{ TmpFile : temp_contains
+    Drive ||--o{ DriveCheckIn : checks
+    User ||--o{ DriveStatistics : has
+
+    Movie ||--o{ Subtitle : has
+    Episode ||--o{ Subtitle : has
+    Drive ||--o{ Subtitle : stored_on
+    User ||--o{ Subtitle : uploaded_by
+    MediaSource ||--o{ SubtitleV2 : has
+    User ||--o{ SubtitleV2 : uploaded_by
+
+    TV ||--o{ ParsedTV : parsed_from
+    ParsedTV ||--o{ ParsedSeason : has
+    Season ||--o{ ParsedSeason : linked_to
+    ParsedTV ||--o{ ParsedEpisode : has
+    Season ||--o{ ParsedEpisode : linked_to
+    Episode ||--o{ ParsedEpisode : linked_to
+    Movie ||--o{ ParsedMovie : parsed_from
+    MediaProfile ||--o{ ParsedMedia : parsed_from
+    ParsedMedia ||--o{ ParsedSource : produces
+    MediaSource ||--o{ ParsedSource : links
+
+    Drive ||--o{ ParsedTV : on
+    Drive ||--o{ ParsedSeason : on
+    Drive ||--o{ ParsedEpisode : on
+    Drive ||--o{ ParsedMovie : on
+    Drive ||--o{ ParsedMedia : on
+    Drive ||--o{ ParsedSource : on
+
+    User ||--o{ ParsedTV : by
+    User ||--o{ ParsedSeason : by
+    User ||--o{ ParsedEpisode : by
+    User ||--o{ ParsedMovie : by
+    User ||--o{ ParsedMedia : by
+    User ||--o{ ParsedSource : by
+
+    Season ||--o{ BindForParsedTV : binds
+    Drive ||--o{ BindForParsedTV : on
+    User ||--o{ BindForParsedTV : by
+
+    Media ||--o{ ResourceSyncTask : target
+    Drive ||--o{ ResourceSyncTask : on
+    User ||--o{ ResourceSyncTask : by
+
+    User ||--o{ SharedFile : owns
+    Drive ||--o{ SharedFileInProgress : on
+    User ||--o{ SharedFileInProgress : owns
+    
+    DriveToken {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String data - JSON数据
+      Float expired_at - 过期时间戳
+    }
+    Drive {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String unique_id - 云盘唯一ID
+      Int type? - 类型
+      String name - 名称
+      String remark? - 备注
+      String avatar - 头像
+      String profile - JSON配置
+      Float total_size? - 总大小
+      Float used_size? - 已使用
+      Int invalid? - 是否禁用
+      Int hidden? - 是否隐藏
+      Int sort? - 排序
+      DateTime latest_analysis? - 最近索引时间(废弃)
+      String root_folder_name? - 影视剧根目录名
+      String root_folder_id? - 影视剧根目录 file_id
+      String drive_token_id FK - 关联 DriveToken
+      String user_id FK - 归属用户
+    }
+    File {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String file_id - 文件ID
+      String name - 文件名称
+      String parent_file_id - 父文件夹ID
+      String parent_paths - 路径
+      Int type - 1文件/2文件夹/3未知
+      Float size - 大小
+      String md5? - MD5
+      String drive_id FK
+      String user_id FK
+    }
+    TmpFile {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Float type - 默认2
+      String name - 名称
+      String file_id? - 文件ID
+      String parent_paths - 路径
+      String drive_id FK
+      String user_id FK
+    }
+    DriveCheckIn {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      DateTime checked_at? - 签到时间
+      String drive_id FK
+    }
+    DriveStatistics {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String date - 日期
+      String data - JSON统计
+      String user_id FK
+    }
+    
+    Subtitle {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int type - 类型(默认1)
+      String file_id - 文件ID
+      String name - 名称
+      String language - 语言
+      String movie_id? FK
+      String episode_id? FK
+      String drive_id FK
+      String user_id FK
+    }
+    SubtitleV2 {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int type - 类型(默认1)
+      String unique_id - 唯一ID
+      String name - 名称
+      String language - 语言
+      String media_source_id? FK
+      String user_id FK
+    }
+    
+    ParsedTV {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String name? - 电视剧名称(推测)
+      String original_name? - 原始名称(推测)
+      String file_id? - 文件夹/文件ID
+      String file_name? - 文件夹/文件名称
+      Int can_search? - 可搜索
+      Int source? - 关联来源
+      String unique_id? - 唯一ID
+      String tv_id? FK
+      String drive_id FK
+      String user_id FK
+    }
+    ParsedSeason {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String season_number - 第几季(文本)
+      String file_id? - 文件ID
+      String file_name? - 文件名称
+      Int can_search? - 可搜索
+      String season_id? FK
+      String parsed_tv_id FK
+      String drive_id FK
+      String user_id FK
+    }
+    ParsedEpisode {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String episode_number - 第几集(文本)
+      String season_number - 第几季(文本)
+      String name - 电视剧名称
+      String file_id - 文件ID
+      String file_name - 文件名称
+      String parent_file_id - 父文件夹ID
+      String parent_paths - 路径
+      Int type - 1文件/2文件夹/3未知
+      Float size? - 大小
+      String md5? - MD5
+      Int can_search? - 可搜索
+      String season_id? FK
+      String episode_id? FK
+      String parsed_tv_id FK
+      String drive_id FK
+      String user_id FK
+    }
+    ParsedMovie {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int source? - 来源
+      String unique_id? - 唯一ID
+      String name - 名称
+      String original_name? - 原始名称
+      String file_id - 文件ID
+      String file_name - 文件名称
+      String parent_file_id - 父文件夹ID
+      String parent_paths - 路径
+      Int type - 1文件/2文件夹/3未知
+      Float size? - 大小
+      Int can_search? - 可搜索
+      String movie_id? FK
+      String drive_id FK
+      String user_id FK
+    }
+    ParsedMedia {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int type - 类型(默认1)
+      String name - 名称
+      String original_name? - 原始名称
+      String air_year? - 年份
+      String season_text? - 季文本
+      Int can_search - 可搜索
+      String media_profile_id? FK
+      String drive_id FK
+      String user_id FK
+    }
+    ParsedSource {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int type - 类型(默认1)
+      String name - 名称
+      String original_name? - 原始名称
+      String episode_text? - 集文本
+      String season_text? - 季文本
+      String file_id - 文件ID(唯一)
+      String file_name - 文件名称
+      String parent_file_id - 父文件夹ID
+      String parent_paths - 路径
+      Float size - 大小
+      String md5? - MD5
+      Int can_search - 可搜索
+      String cause_job_id? - 触发任务ID
+      String parsed_media_id? FK
+      String media_source_id? FK
+      String drive_id FK
+      String user_id FK
+    }
+    
+    BindForParsedTV {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String url - 分享链接
+      String file_id - 分享文件夹ID
+      String name - 分享文件夹名称
+      String file_id_link_resource - 云盘关联文件夹ID
+      String file_name_link_resource - 云盘关联文件夹名称
+      Int in_production? - 连载中
+      Int invalid? - 分享是否失效
+      String season_id? FK
+      String drive_id FK
+      String user_id FK
+    }
+    ResourceSyncTask {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int status - 1待关联/2待关联剧/3同步中/4完成
+      String url - 分享链接
+      String pwd? - 密码
+      String file_id - 分享文件夹ID
+      String name - 分享文件夹名称
+      String file_id_link_resource - 云盘关联文件夹ID
+      String file_name_link_resource - 云盘关联文件夹名称
+      Int invalid - 是否失效
+      String media_id? FK
+      String drive_id FK
+      String user_id FK
+    }
+    SharedFile {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String title? - 分享链接名称
+      String url - 分享链接
+      String pwd? - 密码
+      String user_id FK
+    }
+    SharedFileInProgress {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String url - 分享文件夹所属链接
+      String pwd? - 密码
+      String file_id - 分享文件夹ID
+      String name - 分享文件夹名称
+      String drive_id FK
+      String user_id FK
+    }

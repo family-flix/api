@@ -1,0 +1,264 @@
+erDiagram
+    MediaSeriesProfile ||--o{ MediaProfile : groups
+    MediaProfile ||--o{ Media : profiles
+    Media ||--o{ MediaSource : has
+    MediaProfile ||--o{ MediaSourceProfile : has_source_profiles
+    MediaSourceProfile ||--o{ MediaSource : source_profiles
+
+    MediaProfile ||--o{ MediaGenreRelation : genre_links
+    MediaGenre ||--o{ MediaGenreRelation : of
+    MediaProfile ||--o{ MediaCountryRelation : country_links
+    MediaCountry ||--o{ MediaCountryRelation : of
+    MediaGenre ||--o{ _MediaGenreToMediaProfile : link
+    MediaProfile ||--o{ _MediaGenreToMediaProfile : link
+    MediaCountry ||--o{ _MediaCountryToMediaProfile : link
+    MediaProfile ||--o{ _MediaCountryToMediaProfile : link
+
+    PersonProfile ||--o{ Person : has
+    MediaProfile ||--o{ Person : includes
+
+    MovieProfile ||--o{ Movie : profiles
+    TVProfile ||--o{ TV : profiles
+    SeasonProfile ||--o{ Season : profiles
+    EpisodeProfile ||--o{ Episode : profiles
+
+    TV ||--o{ Season : has
+    Season ||--o{ Episode : has
+    
+    MediaSeriesProfile {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int type - 类型(默认1)
+      String name - 名称
+      String original_name? - 原始名称
+      String alias? - 别名
+      String overview? - 描述
+      String poster_path? - 海报
+      String backdrop_path? - 背景图
+      String air_date? - 首播日期
+      String tmdb_id? - TMDB编号
+    }
+    MediaProfile {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int type - 类型(默认1)
+      String name - 名称
+      String original_name? - 原始名称
+      String alias? - 别名
+      String overview? - 描述
+      String poster_path? - 海报
+      String backdrop_path? - 背景图
+      String air_date? - 上线日期
+      Int order - 排序
+      Int source_count - 来源数量
+      Float vote_average - 评分
+      Int in_production - 连载中(0/1)
+      String tips? - 备注
+      String tmdb_id? - TMDB编号
+      String douban_id? - 豆瓣编号
+      String imdb_id? - IMDB编号
+      String series_id? FK - 所属剧集系列
+    }
+    MediaSourceProfile {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int type - 类型(默认1)
+      String name - 名称
+      String original_name? - 原始名称
+      String overview? - 描述
+      String air_date? - 上线日期
+      String still_path? - 剧照
+      Int order - 排序
+      Int runtime? - 时长
+      String tmdb_id? - TMDB编号
+      String douban_id? - 豆瓣编号
+      String media_profile_id FK - 关联 MediaProfile
+    }
+    Media {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int type - 类型(默认1)
+      String text - 展示文本
+      String profile_id FK - 关联 MediaProfile
+      String user_id FK - 归属用户
+    }
+    MediaSource {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int type - 类型(默认1)
+      String text - 展示文本
+      String media_id FK - 关联 Media
+      String profile_id FK - 关联 MediaSourceProfile
+      String user_id FK - 归属用户
+    }
+    MediaGenre {
+      Int id PK
+      String text - 类型名称
+    }
+    MediaCountry {
+      String id PK
+      String text - 国家/地区
+    }
+    MediaGenreRelation {
+      String media_profile_id FK
+      Int media_genre_id FK
+    }
+    MediaCountryRelation {
+      String media_profile_id FK
+      String media_country_id FK
+    }
+    _MediaGenreToMediaProfile {
+      Int A FK
+      String B FK
+    }
+    _MediaCountryToMediaProfile {
+      String A FK
+      String B FK
+    }
+    PersonProfile {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String name - 姓名
+      String alias? - 别名
+      String biography? - 传记
+      String profile_path? - 头像
+      String birthday? - 生日
+      String place_of_birth? - 出生地
+      String known_for_department? - 职位
+      String profile - JSON资料
+      String tmdb_id? - TMDB编号
+      String douban_id? - 豆瓣编号
+      String imdb_id? - IMDB编号
+    }
+    Person {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String name - 名称
+      Int order - 顺序
+      String known_for_department? - 职位
+      String profile_id FK - 关联 PersonProfile
+      String media_id FK - 关联 MediaProfile
+    }
+    MovieProfile {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String unique_id - 唯一ID
+      Int source? - 来源类型
+      String sources? - 来源集合
+      String name? - 名称
+      String original_name? - 原始名称
+      String alias? - 别名
+      String overview? - 描述
+      String poster_path? - 海报
+      String backdrop_path? - 背景图
+      String air_date? - 上线日期
+      String original_language? - 原始语言
+      Float popularity? - 热度
+      Float vote_average? - 评分
+      Float vote_count? - 评分人数
+      String origin_country? - 产地
+      String genres? - 标签
+      Int runtime? - 时长
+    }
+    TVProfile {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String unique_id - 唯一ID
+      Int source? - 来源类型
+      String sources? - 来源集合
+      String alias? - 别名
+      String name? - 电视剧名称
+      String original_name? - 原始/外文名称
+      String overview? - 描述
+      String poster_path? - 海报
+      String backdrop_path? - 背景图
+      String first_air_date? - 首播日期
+      String original_language? - 原始语言
+      String origin_country? - 产地
+      String genres? - 标签
+      Float popularity? - 热度
+      Float vote_average? - 评分
+      Float vote_count? - 评分人数
+      Int episode_count? - 总集数
+      Int season_count? - 总季数
+      String status? - 状态
+      Int in_production? - 连载中(0/1)
+    }
+    SeasonProfile {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String unique_id - 唯一ID
+      Int source? - 来源类型
+      String sources? - 来源集合
+      String name? - 名称
+      String overview? - 描述
+      String poster_path? - 海报
+      Int season_number? - 第几季
+      String air_date? - 上线日期
+      Int episode_count? - 集数
+      Float vote_average? - 评分
+    }
+    EpisodeProfile {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String unique_id - 唯一ID
+      Int source? - 来源类型
+      String sources? - 来源集合
+      String name? - 名称
+      String overview? - 描述
+      String air_date? - 上线日期
+      Int runtime? - 时长
+      Int episode_number? - 第几集
+      Int season_number? - 第几季
+    }
+    TV {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int hidden? - 是否隐藏
+      String profile_id FK - 关联 TVProfile
+      String user_id FK - 归属用户
+    }
+    Season {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String season_text - 季文本
+      Int season_number - 第几季
+      String tip? - 备注
+      String profile_id FK - 关联 SeasonProfile
+      String tv_id FK - 关联 TV
+      String user_id FK - 归属用户
+    }
+    Episode {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String episode_text - 集文本
+      String season_text - 季文本
+      Int episode_number - 第几集
+      String tip? - 备注
+      String profile_id FK - 关联 EpisodeProfile
+      String tv_id FK - 关联 TV
+      String season_id FK - 关联 Season
+      String user_id FK - 归属用户
+    }
+    Movie {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String tip? - 备注
+      String profile_id FK - 关联 MovieProfile
+      String user_id FK - 归属用户
+    }

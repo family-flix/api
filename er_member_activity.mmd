@@ -1,0 +1,381 @@
+erDiagram
+    User ||--o{ Member : owns
+    Member ||--o{ MemberInvite : creates
+    MemberInvite ||--o{ Member : invited_from
+    Member ||--o{ MemberAuthentication : auths
+    Member ||--o{ MemberToken : tokens
+    Member ||--o{ MemberFavorite : favorites
+    Media ||--o{ MemberFavorite : favorited
+    Member ||--o{ MemberDiary : diaries
+    MediaSource ||--o{ MemberDiary : refs
+    Member ||--|| MemberSetting : settings
+    Member ||--o{ InvitationCode : inviter
+    Member ||--o{ InvitationCode : invitee
+
+    User ||--o{ Collection : owns
+    Collection ||--o{ CollectionTV : tvs
+    TV ||--o{ CollectionTV : in
+    Collection ||--o{ CollectionSeason : seasons
+    Season ||--o{ CollectionSeason : in
+    Collection ||--o{ CollectionMovie : movies
+    Movie ||--o{ CollectionMovie : in
+    User ||--o{ CollectionV2 : owns
+    CollectionV2 ||--o{ CollectionV2Media : medias
+    Media ||--o{ CollectionV2Media : in
+
+    Member ||--o{ PlayHistory : has
+    TV ||--o{ PlayHistory : ref
+    Season ||--o{ PlayHistory : ref
+    Episode ||--o{ PlayHistory : ref
+    Movie ||--o{ PlayHistory : ref
+    Member ||--o{ PlayHistoryV2 : has
+    Media ||--o{ PlayHistoryV2 : ref
+    MediaSource ||--o{ PlayHistoryV2 : ref
+
+    User ||--o{ Permission : has
+    Member ||--o{ MemberNotification : receives
+    User ||--o{ Notification : receives
+    User ||--|| Statistics : has_one
+
+    TV ||--o{ Report : refs
+    Season ||--o{ Report : refs
+    Episode ||--o{ Report : refs
+    Movie ||--o{ Report : refs
+    Member ||--o{ Report : from
+    User ||--o{ Report : to
+
+    Media ||--o{ ReportV2 : refs
+    MediaSource ||--o{ ReportV2 : refs
+    Media ||--o{ ReportV2 : reply_ref
+    Member ||--o{ ReportV2 : from
+    User ||--o{ ReportV2 : to
+
+    User ||--o{ AsyncTask : owns
+    Output ||--o{ OutputLine : has
+    User ||--o{ Output : owns
+    Output ||--|| AsyncTask : result_of
+
+    Season ||--o{ SharedMedia : shared
+    Movie ||--o{ SharedMedia : shared
+    Member ||--o{ SharedMedia : from
+    Member ||--o{ SharedMedia : to
+    Media ||--o{ SharedMediaV2 : shared
+    Member ||--o{ SharedMediaV2 : from
+    Member ||--o{ SharedMediaV2 : to
+
+    User ||--o{ Account : accounts
+    User ||--|| Credential : credential
+    User ||--|| Profile : profile
+    User ||--|| Settings : settings
+    
+    Member {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String email? - 邮箱
+      String name? - 姓名
+      String avatar? - 头像
+      String remark - 备注
+      String permission? - 权限JSON
+      Int disabled - 是否禁用
+      Int delete - 软删除
+      String inviter_id? FK - 邀请人
+      String from_invite_id? FK - 邀请来源
+      String user_id FK - 归属用户
+    }
+    MemberInvite {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String content? - 内容
+      String expired_at - 过期时间
+      Int count_limit? - 次数限制
+      Int disabled - 是否禁用
+      String member_id FK - 创建者
+    }
+    MemberAuthentication {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String provider - 提供商
+      String provider_id - 提供商ID
+      String provider_arg1? - 参数1
+      String provider_arg2? - 参数2
+      String member_id FK
+    }
+    MemberToken {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String token - 授权凭证
+      Float used? - 是否被使用
+      String expired_at? - 过期时间
+      Int invalid - 是否失效
+      String member_id FK
+    }
+    MemberFavorite {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int type - 类型
+      String media_id FK
+      String member_id FK
+    }
+    MemberDiary {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String day - 日志日期
+      String content? - 内容
+      String profile? - JSON
+      String media_source_id FK
+      String member_id FK
+    }
+    MemberSetting {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String data - JSON
+      String member_id FK
+    }
+    InvitationCode {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String text - 邀请码
+      Int used - 是否使用
+      DateTime used_at? - 使用时间
+      DateTime expired_at? - 过期时间
+      String inviter_id FK - 邀请人
+      String invitee_id? FK - 被邀请人
+    }
+
+    Collection {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String title - 标题
+      String desc? - 描述
+      Int type - 类型(默认0)
+      Int status - 状态(0草稿/1发布/2隐藏)
+      String extra? - 额外信息
+      String rules? - 规则
+      Int sort - 排序
+      Int hidden - 隐藏
+      String styles? - 样式配置
+      String medias? - 媒体集合
+      String user_id FK
+    }
+    CollectionTV {
+      TEXT collection_id FK
+      TEXT tv_id FK
+    }
+    CollectionSeason {
+      TEXT collection_id FK
+      TEXT season_id FK
+    }
+    CollectionMovie {
+      TEXT collection_id FK
+      TEXT movie_id FK
+    }
+    CollectionV2 {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String title - 标题
+      String desc? - 描述
+      Int type - 类型(默认1)
+      Int status - 状态(1草稿/2发布/3隐藏)
+      String extra? - 额外信息
+      String rules? - 规则
+      Int sort - 排序
+      Int hidden - 隐藏
+      String styles? - 样式配置
+      String user_id FK
+    }
+    CollectionV2Media {
+      TEXT collection_v2_id FK
+      TEXT media_id FK
+    }
+
+    PlayHistory {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Float duration? - 总时长
+      Float current_time? - 当前进度
+      String thumbnail? - 缩略图
+      String file_id? - 源文件ID
+      String tv_id? FK
+      String season_id? FK
+      String episode_id? FK
+      String movie_id? FK
+      String member_id FK
+    }
+    PlayHistoryV2 {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String text - 文本
+      Float duration - 总时长
+      Float current_time - 当前进度
+      String thumbnail_path? - 缩略图路径
+      String file_id? - 源文件ID
+      String media_id FK
+      String media_source_id FK
+      String member_id FK
+    }
+
+    Permission {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String desc - 描述
+      String code - 代码
+      String user_id FK
+    }
+    MemberNotification {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String unique_id - 唯一ID
+      String content? - 内容
+      Int type - 类型
+      Int status - 状态
+      Int is_delete - 是否删除
+      String member_id FK
+    }
+    Notification {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String unique_id - 唯一ID
+      String content? - 内容
+      Int type - 类型
+      Int status - 状态
+      Int is_delete - 是否删除
+      String user_id FK
+    }
+    Statistics {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String data - JSON
+      String user_id FK
+    }
+
+    Report {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int type - 类型
+      String data - JSON
+      String answer? - JSON答案
+      String tv_id? FK
+      String season_id? FK
+      String episode_id? FK
+      String movie_id? FK
+      String member_id FK
+      String user_id FK
+    }
+    ReportV2 {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      Int type - 类型(默认1)
+      Int status - 状态(1待处理/2不解决/3已完成)
+      String data - JSON
+      String answer? - 答复
+      Int hidden - 隐藏
+      String media_id? FK
+      String media_source_id? FK
+      String reply_media_id? FK
+      String member_id FK
+      String user_id FK
+    }
+
+    AsyncTask {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String unique_id - 唯一ID
+      Int type - 类型(默认1)
+      String desc? - 描述
+      Float percent - 进度
+      String percent_text? - 进度文本
+      Int status - 状态(默认1)
+      Int need_stop - 需要停止
+      String error? - 错误
+      String output_id - 输出ID
+      String user_id FK
+    }
+    Output {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String filepath? - 文件路径
+      String user_id FK
+    }
+    OutputLine {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String content - JSON内容
+      String output_id? FK
+    }
+
+    SharedMedia {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String url - 链接
+      String season_id? FK
+      String movie_id? FK
+      String member_from_id FK
+      String member_target_id FK
+    }
+    SharedMediaV2 {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String url - 链接
+      String media_id FK
+      String member_from_id FK
+      String member_target_id FK
+    }
+
+    Account {
+      String id PK
+      String type - 类型
+      String provider - 提供商
+      String provider_account_id - 提供商账号ID
+      String refresh_token? - 刷新令牌
+      String access_token? - 访问令牌
+      Int expires_at? - 过期
+      String token_type? - 令牌类型
+      String scope? - 范围
+      String id_token? - ID令牌
+      String session_state? - 会话状态
+      String user_id FK
+    }
+    Credential {
+      String id PK
+      String password - 密码
+      String salt - 盐
+      Boolean verified - 是否验证
+      String email - 邮箱
+      String user_id FK
+    }
+    Profile {
+      String id PK
+      String nickname? - 昵称
+      String avatar? - 头像
+      String user_id FK
+    }
+    Settings {
+      String id PK
+      DateTime created - 创建时间
+      DateTime updated - 更新时间
+      String detail? - 详情
+      String user_id FK
+    }

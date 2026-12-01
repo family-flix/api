@@ -174,3 +174,13 @@ rebase:
 # 部署到 NAS
 deploy:
 	sh scripts/deploy.sh
+
+# 生成 ER PNG
+er-png:
+	go run ./tools/kroki_render.go ./er_media_core.mmd ./er_media_core.png
+	go run ./tools/kroki_render.go ./er_drive_parsed.mmd ./er_drive_parsed.png
+	go run ./tools/kroki_render.go ./er_member_activity.mmd ./er_member_activity.png
+
+# 从 SQL 生成 Mermaid
+sql-mmd:
+	go run ./tools/sql_to_mermaid.go ./migrations/0001_init.up.sql ./er_from_sql.mmd

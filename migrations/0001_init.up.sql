@@ -7,15 +7,15 @@ CREATE TABLE IF NOT EXISTS "Drive" (
     "name" TEXT NOT NULL,
     "remark" TEXT,
     "avatar" TEXT NOT NULL,
-    "profile" TEXT NOT NULL,
-    "total_size" REAL DEFAULT 0,
-    "used_size" REAL DEFAULT 0,
-    "invalid" INTEGER DEFAULT 0,
-    "hidden" INTEGER DEFAULT 0,
-    "sort" INTEGER DEFAULT 0,
-    "latest_analysis" TEXT,
-    "root_folder_name" TEXT,
-    "root_folder_id" TEXT,
+    "profile" TEXT NOT NULL, -- json
+    "total_size" REAL DEFAULT 0, -- 总大小
+    "used_size" REAL DEFAULT 0, -- 已使用
+    "invalid" INTEGER DEFAULT 0, -- 是否禁用
+    "hidden" INTEGER DEFAULT 0, -- 是否隐藏
+    "sort" INTEGER DEFAULT 0, -- 排序
+    "latest_analysis" TEXT, -- 最近一次索引该云盘的时间（废弃）
+    "root_folder_name" TEXT, -- 网盘用于存放影视剧的目录
+    "root_folder_id" TEXT, -- 网盘用于存放影视剧的目录 file_id
     "drive_token_id" TEXT NOT NULL,
     "user_id" TEXT NOT NULL,
     UNIQUE ("user_id", "unique_id"),
@@ -39,22 +39,22 @@ CREATE TABLE IF NOT EXISTS "TVProfile" (
     "source" INTEGER DEFAULT 0,
     "sources" TEXT DEFAULT '',
     "alias" TEXT,
-    "name" TEXT,
-    "original_name" TEXT,
-    "overview" TEXT,
-    "poster_path" TEXT,
-    "backdrop_path" TEXT,
-    "first_air_date" TEXT,
-    "original_language" TEXT,
-    "origin_country" TEXT DEFAULT '',
-    "genres" TEXT DEFAULT '',
-    "popularity" REAL DEFAULT 0,
-    "vote_average" REAL DEFAULT 0,
-    "vote_count" REAL DEFAULT 0,
-    "episode_count" INTEGER DEFAULT 0,
-    "season_count" INTEGER DEFAULT 0,
-    "status" TEXT,
-    "in_production" INTEGER DEFAULT 0
+    "name" TEXT, -- 电视剧名称
+    "original_name" TEXT, -- 电视剧原始名称/外文名称
+    "overview" TEXT, -- 描述
+    "poster_path" TEXT, -- 海报地址
+    "backdrop_path" TEXT, -- 背景图片
+    "first_air_date" TEXT, -- 首播日期
+    "original_language" TEXT, -- 原始语言
+    "origin_country" TEXT DEFAULT '', -- 产地 HK/CN/KR/US/IN/JP
+    "genres" TEXT DEFAULT '', -- 标签/类型（区分动画）
+    "popularity" REAL DEFAULT 0, -- 热度
+    "vote_average" REAL DEFAULT 0, -- 评分（10分制）
+    "vote_count" REAL DEFAULT 0, -- 评分人数
+    "episode_count" INTEGER DEFAULT 0, -- 总集数
+    "season_count" INTEGER DEFAULT 0, -- 总季数
+    "status" TEXT, -- 状态（Ended已完结/Returning Series回归剧）
+    "in_production" INTEGER DEFAULT 0 -- 是否在制作
 );
 
 CREATE TABLE IF NOT EXISTS "SeasonProfile" (
@@ -192,13 +192,13 @@ CREATE TABLE IF NOT EXISTS "ParsedTV" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "name" TEXT,
-    "original_name" TEXT,
+    "name" TEXT, -- 根据文件/文件夹名称推测的剧名
+    "original_name" TEXT, -- 根据文件/文件夹名称推测的原始/外文名
     "file_id" TEXT,
     "file_name" TEXT,
-    "can_search" INTEGER DEFAULT 1,
-    "source" INTEGER DEFAULT 0,
-    "unique_id" TEXT,
+    "can_search" INTEGER DEFAULT 1, -- 是否可搜索（避免重复搜索）
+    "source" INTEGER DEFAULT 0, -- 用户手动设置的来源ID（优先使用）
+    "unique_id" TEXT, -- 来源方唯一ID
     "tv_id" TEXT,
     "drive_id" TEXT NOT NULL,
     "user_id" TEXT NOT NULL,
@@ -211,10 +211,10 @@ CREATE TABLE IF NOT EXISTS "ParsedSeason" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "season_number" TEXT NOT NULL,
-    "file_id" TEXT,
-    "file_name" TEXT,
-    "can_search" INTEGER DEFAULT 1,
+    "season_number" TEXT NOT NULL, -- 第几季
+    "file_id" TEXT, -- 文件ID
+    "file_name" TEXT, -- 文件名称
+    "can_search" INTEGER DEFAULT 1, -- 是否可搜索
     "season_id" TEXT,
     "parsed_tv_id" TEXT NOT NULL,
     "drive_id" TEXT NOT NULL,
@@ -229,17 +229,17 @@ CREATE TABLE IF NOT EXISTS "ParsedEpisode" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "episode_number" TEXT NOT NULL,
-    "season_number" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "file_id" TEXT NOT NULL,
-    "file_name" TEXT NOT NULL,
-    "parent_file_id" TEXT NOT NULL,
-    "parent_paths" TEXT NOT NULL,
-    "type" INTEGER NOT NULL,
-    "size" REAL DEFAULT 0,
-    "md5" TEXT,
-    "can_search" INTEGER DEFAULT 1,
+    "episode_number" TEXT NOT NULL, -- 第几集
+    "season_number" TEXT NOT NULL, -- 第几季
+    "name" TEXT NOT NULL, -- 电视剧名称
+    "file_id" TEXT NOT NULL, -- 云盘文件 id
+    "file_name" TEXT NOT NULL, -- 云盘文件名称
+    "parent_file_id" TEXT NOT NULL, -- 父文件夹 file_id
+    "parent_paths" TEXT NOT NULL, -- 文件路径
+    "type" INTEGER NOT NULL, -- 1文件 2文件夹 3未知
+    "size" REAL DEFAULT 0, -- 文件大小
+    "md5" TEXT, -- 文件 MD5
+    "can_search" INTEGER DEFAULT 1, -- 是否可搜索
     "season_id" TEXT,
     "episode_id" TEXT,
     "parsed_tv_id" TEXT NOT NULL,
@@ -256,17 +256,17 @@ CREATE TABLE IF NOT EXISTS "ParsedMovie" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "source" INTEGER DEFAULT 0,
-    "unique_id" TEXT,
-    "name" TEXT NOT NULL,
-    "original_name" TEXT,
-    "file_id" TEXT NOT NULL,
-    "file_name" TEXT NOT NULL,
-    "parent_file_id" TEXT NOT NULL,
-    "parent_paths" TEXT NOT NULL,
-    "type" INTEGER NOT NULL,
-    "size" REAL DEFAULT 0,
-    "can_search" INTEGER DEFAULT 1,
+    "source" INTEGER DEFAULT 0, -- 用户手动设置的来源ID（优先使用）
+    "unique_id" TEXT, -- 来源方唯一ID
+    "name" TEXT NOT NULL, -- 电影名称
+    "original_name" TEXT, -- 原始/外文名
+    "file_id" TEXT NOT NULL, -- 云盘文件 id
+    "file_name" TEXT NOT NULL, -- 云盘文件名称
+    "parent_file_id" TEXT NOT NULL, -- 父文件夹 file_id
+    "parent_paths" TEXT NOT NULL, -- 文件路径
+    "type" INTEGER NOT NULL, -- 1文件 2文件夹 3未知
+    "size" REAL DEFAULT 0, -- 文件大小
+    "can_search" INTEGER DEFAULT 1, -- 是否可搜索
     "movie_id" TEXT,
     "drive_id" TEXT NOT NULL,
     "user_id" TEXT NOT NULL,
@@ -434,7 +434,7 @@ CREATE TABLE IF NOT EXISTS "TV" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "hidden" INTEGER DEFAULT 0,
+    "hidden" INTEGER DEFAULT 0, -- 是否隐藏
     "profile_id" TEXT NOT NULL,
     "user_id" TEXT NOT NULL,
     CONSTRAINT "TV_profile_id_fkey" FOREIGN KEY ("profile_id") REFERENCES "TVProfile"("id"),
@@ -627,10 +627,10 @@ CREATE TABLE IF NOT EXISTS "PlayHistory" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "duration" REAL DEFAULT 0,
-    "current_time" REAL DEFAULT 0,
-    "thumbnail" TEXT,
-    "file_id" TEXT,
+    "duration" REAL DEFAULT 0, -- 当前播放的影片总时长
+    "current_time" REAL DEFAULT 0, -- 当前播放进度
+    "thumbnail" TEXT, -- 当前播放进度对应的缩略图
+    "file_id" TEXT, -- 当前播放影片对应的源文件id
     "tv_id" TEXT,
     "season_id" TEXT,
     "episode_id" TEXT,
@@ -673,9 +673,9 @@ CREATE TABLE IF NOT EXISTS "SharedFile" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "title" TEXT,
-    "url" TEXT NOT NULL,
-    "pwd" TEXT,
+    "title" TEXT, -- 分享链接名称
+    "url" TEXT NOT NULL, -- 分享链接
+    "pwd" TEXT, -- 分享链接密码
     "user_id" TEXT NOT NULL,
     CONSTRAINT "SharedFile_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id") ON DELETE CASCADE
 );
@@ -684,10 +684,10 @@ CREATE TABLE IF NOT EXISTS "SharedFileInProgress" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "url" TEXT NOT NULL,
-    "pwd" TEXT,
-    "file_id" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
+    "url" TEXT NOT NULL, -- 分享文件夹所属 url
+    "pwd" TEXT, -- 分享链接密码
+    "file_id" TEXT NOT NULL, -- 转存的分享文件夹 file_id
+    "name" TEXT NOT NULL, -- 转存的分享文件夹名称
     "drive_id" TEXT NOT NULL,
     "user_id" TEXT NOT NULL,
     CONSTRAINT "SharedFileInProgress_drive_id_fkey" FOREIGN KEY ("drive_id") REFERENCES "Drive"("id") ON DELETE CASCADE,
@@ -698,13 +698,13 @@ CREATE TABLE IF NOT EXISTS "BindForParsedTV" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "url" TEXT NOT NULL,
-    "file_id" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "file_id_link_resource" TEXT NOT NULL,
-    "file_name_link_resource" TEXT NOT NULL,
-    "in_production" INTEGER DEFAULT 1,
-    "invalid" INTEGER DEFAULT 0,
+    "url" TEXT NOT NULL, -- 分享文件夹所属 url
+    "file_id" TEXT NOT NULL, -- 关联的分享文件夹 file_id
+    "name" TEXT NOT NULL, -- 关联的分享文件夹名称
+    "file_id_link_resource" TEXT NOT NULL, -- 云盘中和分享资源文件夹关联的文件夹
+    "file_name_link_resource" TEXT NOT NULL, -- 云盘中和分享资源文件夹关联的文件夹名称
+    "in_production" INTEGER DEFAULT 1, -- 是否连载中
+    "invalid" INTEGER DEFAULT 0, -- 分享资源是否失效
     "season_id" TEXT,
     "drive_id" TEXT NOT NULL,
     "user_id" TEXT NOT NULL,
@@ -717,14 +717,14 @@ CREATE TABLE IF NOT EXISTS "ResourceSyncTask" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "status" INTEGER NOT NULL DEFAULT 1,
-    "url" TEXT NOT NULL,
-    "pwd" TEXT,
-    "file_id" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "file_id_link_resource" TEXT NOT NULL,
-    "file_name_link_resource" TEXT NOT NULL,
-    "invalid" INTEGER NOT NULL DEFAULT 0,
+    "status" INTEGER NOT NULL DEFAULT 1, -- 1等待关联文件夹 2等待关联影视剧 3同步中 4已完成
+    "url" TEXT NOT NULL, -- 分享文件夹所属 url
+    "pwd" TEXT, -- 分享链接密码
+    "file_id" TEXT NOT NULL, -- 关联的分享文件夹 file_id
+    "name" TEXT NOT NULL, -- 关联的分享文件夹名称
+    "file_id_link_resource" TEXT NOT NULL, -- 云盘中和分享资源文件夹关联的文件夹
+    "file_name_link_resource" TEXT NOT NULL, -- 云盘中和分享资源文件夹关联的文件夹名称
+    "invalid" INTEGER NOT NULL DEFAULT 0, -- 分享资源是否失效
     "media_id" TEXT,
     "drive_id" TEXT NOT NULL,
     "user_id" TEXT NOT NULL,
@@ -737,7 +737,7 @@ CREATE TABLE IF NOT EXISTS "DriveCheckIn" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "checked_at" TEXT,
+    "checked_at" TEXT, -- 签到时间
     "drive_id" TEXT NOT NULL,
     CONSTRAINT "DriveCheckIn_drive_id_fkey" FOREIGN KEY ("drive_id") REFERENCES "Drive"("id") ON DELETE CASCADE
 );
@@ -746,8 +746,8 @@ CREATE TABLE IF NOT EXISTS "TmpFile" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "type" REAL NOT NULL DEFAULT 2,
-    "name" TEXT NOT NULL,
+    "type" REAL NOT NULL DEFAULT 2, -- 类型（1文件 2文件夹 3未知）
+    "name" TEXT NOT NULL, -- 文件夹/文件 名称
     "file_id" TEXT,
     "parent_paths" TEXT NOT NULL,
     "drive_id" TEXT NOT NULL,
@@ -760,13 +760,13 @@ CREATE TABLE IF NOT EXISTS "File" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "file_id" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "parent_file_id" TEXT NOT NULL,
-    "parent_paths" TEXT NOT NULL,
-    "type" INTEGER NOT NULL DEFAULT 3,
-    "size" REAL NOT NULL DEFAULT 0,
-    "md5" TEXT,
+    "file_id" TEXT NOT NULL, -- 文件 id
+    "name" TEXT NOT NULL, -- 文件名称
+    "parent_file_id" TEXT NOT NULL, -- 父文件夹 file_id
+    "parent_paths" TEXT NOT NULL, -- 文件路径
+    "type" INTEGER NOT NULL DEFAULT 3, -- 1文件 2文件夹 3未知
+    "size" REAL NOT NULL DEFAULT 0, -- 文件大小
+    "md5" TEXT, -- 文件 MD5
     "drive_id" TEXT NOT NULL,
     "user_id" TEXT NOT NULL,
     CONSTRAINT "File_drive_id_fkey" FOREIGN KEY ("drive_id") REFERENCES "Drive"("id") ON DELETE CASCADE,
@@ -794,12 +794,12 @@ CREATE TABLE IF NOT EXISTS "InvitationCode" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "text" TEXT NOT NULL,
+    "text" TEXT NOT NULL, -- 邀请码
     "used" INTEGER NOT NULL DEFAULT 0,
     "used_at" TEXT,
     "expired_at" TEXT,
-    "inviter_id" TEXT NOT NULL,
-    "invitee_id" TEXT UNIQUE,
+    "inviter_id" TEXT NOT NULL, -- 创建邀请码的人
+    "invitee_id" TEXT UNIQUE, -- 通过邀请码创建的人
     CONSTRAINT "InvitationCode_inviter_id_fkey" FOREIGN KEY ("inviter_id") REFERENCES "Member"("id") ON DELETE CASCADE,
     CONSTRAINT "InvitationCode_invitee_id_fkey" FOREIGN KEY ("invitee_id") REFERENCES "Member"("id") ON DELETE CASCADE
 );
@@ -834,15 +834,15 @@ CREATE TABLE IF NOT EXISTS "Member" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "email" TEXT,
-    "name" TEXT,
+    "email" TEXT, -- 成员邮箱
+    "name" TEXT, -- 成员名字
     "avatar" TEXT,
-    "remark" TEXT NOT NULL,
-    "permission" TEXT,
-    "disabled" INTEGER NOT NULL DEFAULT 0,
-    "delete" INTEGER NOT NULL DEFAULT 0,
-    "inviter_id" TEXT,
-    "from_invite_id" TEXT,
+    "remark" TEXT NOT NULL, -- 成员备注
+    "permission" TEXT, -- 权限 json
+    "disabled" INTEGER NOT NULL DEFAULT 0, -- 是否禁用
+    "delete" INTEGER NOT NULL DEFAULT 0, -- 软删除
+    "inviter_id" TEXT, -- 邀请人
+    "from_invite_id" TEXT, -- 被谁邀请
     "user_id" TEXT NOT NULL,
     CONSTRAINT "Member_inviter_id_fkey" FOREIGN KEY ("inviter_id") REFERENCES "Member"("id"),
     CONSTRAINT "Member_from_invite_id_fkey" FOREIGN KEY ("from_invite_id") REFERENCES "MemberInvite"("id"),
@@ -878,10 +878,10 @@ CREATE TABLE IF NOT EXISTS "MemberToken" (
     "id" TEXT NOT NULL PRIMARY KEY,
     "created" TEXT NOT NULL DEFAULT (datetime('now')),
     "updated" TEXT NOT NULL DEFAULT (datetime('now')),
-    "token" TEXT NOT NULL,
-    "used" REAL DEFAULT 0,
-    "expired_at" TEXT,
-    "invalid" INTEGER NOT NULL DEFAULT 0,
+    "token" TEXT NOT NULL, -- 成员授权凭证
+    "used" REAL DEFAULT 0, -- 该 token 是否被使用
+    "expired_at" TEXT, -- 过期时间
+    "invalid" INTEGER NOT NULL DEFAULT 0, -- 是否失效
     "member_id" TEXT NOT NULL,
     CONSTRAINT "MemberToken_member_id_fkey" FOREIGN KEY ("member_id") REFERENCES "Member"("id") ON DELETE CASCADE
 );
